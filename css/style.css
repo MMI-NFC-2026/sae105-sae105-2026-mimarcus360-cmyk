@@ -1,0 +1,183 @@
+/* ==========================================================================
+   Clé de 15 — feuille de style unique
+   Charte « Artisanal chaleureux » · mobile d'abord
+   Du général au particulier : 1. variables · 2. bases · 3. blocs · 4. utilitaires
+   IA : base écrite avec Claude Opus 5.5 (Anthropic), relue par Marcus MICHEL — voir NOTES.md.
+   ========================================================================== */
+
+
+/* 1. Variables — relevées dans les variables Figma de la maquette
+   -------------------------------------------------------------------------- */
+:root {
+  /* Couleurs de la charte (noms Figma en commentaire) */
+  --creme: #f4eee3;        /* Backgroud 1 · Background card · texte bouton · flèche bouton */
+  --beige: #e8dfce;        /* Backgroud 2 */
+  --vert-fonce: #1d2b24;   /* Backgroud menu-footer */
+  --peche: #f5d3bc;        /* Color étiquette · légende citation · menu section · mentions footer */
+  --terre-cuite: #b93e12;  /* Bouton + num */
+  --sable: #cfc3ad;        /* Contour */
+  --encre: #1f1e1b;        /* Couleur texte · titres · tracé bouton vide */
+  --gris-brun: #5b564d;    /* Texte top page · fil d'Ariane · légendes · titre info pratique */
+  --vert-valide: #2e6a4e;  /* Couleur signe validé */
+  --blanc: #fff;           /* Couleur zone write (champs du formulaire) */
+
+  /* Rôles : dans les blocs, on n'utilise que ces noms-là.
+     Contrastes calculés (WCAG, texte normal ≥ 4,5:1) :
+     encre sur crème 14,4 · gris-brun sur crème 6,3 · gris-brun sur beige 5,5
+     crème sur terre cuite 4,8 · encre sur pêche 11,9 · crème sur vert 12,8
+     pêche sur vert 10,5 · vert-valide sur crème 5,5
+     ⚠️ sable sur crème 1,5 : décor seulement, pas pour le contour d'un champ (3:1 exigé). */
+  --fond: var(--creme);
+  --fond-alt: var(--beige);
+  --fond-carte: var(--creme);
+  --fond-sombre: var(--vert-fonce);
+  --fond-champ: var(--blanc);
+  --texte: var(--encre);
+  --texte-secondaire: var(--gris-brun);
+  --texte-sur-sombre: var(--creme);
+  --texte-accent-sur-sombre: var(--peche);
+  --accent: var(--terre-cuite);
+  --texte-sur-accent: var(--creme);
+  --etiquette: var(--peche);
+  --bordure: var(--sable);
+  --valide: var(--vert-valide);
+
+  /* Polices (fichiers ajoutés à l'étape 2) — la police de secours sert pendant le chargement */
+  --police-titres: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --police-texte: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Graisses */
+  --regular: 400;
+  --semibold: 600;
+  --bold: 700;
+  --extrabold: 800;
+
+  /* Échelle de texte — tailles Figma 14 · 16 · 20 · 24 · 32 · 40 px */
+  --text-sm: 0.875rem;   /* 14 : étiquette, fil d'Ariane, légende, texte carte, mentions */
+  --text-base: 1rem;     /* 16 : texte courant, boutons, pied de page */
+  --text-md: 1.25rem;    /* 20 : texte top page (chapô), titre carte */
+  --text-lg: 1.5rem;     /* 24 : h3, titre du pied de page */
+  --text-xl: 2rem;       /* 32 : titre de section (h2), menu, chiffres */
+  --text-2xl: 2.5rem;    /* 40 : h1 */
+
+  /* Échelle d'espacement — pas de 8 px */
+  --space-1: 0.25rem;  /*  4 px */
+  --space-2: 0.5rem;   /*  8 px */
+  --space-3: 1rem;     /* 16 px */
+  --space-4: 1.5rem;   /* 24 px */
+  --space-5: 2.5rem;   /* 40 px */
+  --space-6: 4rem;     /* 64 px */
+
+  --gouttiere: 20px;   /* en px : elle n'a pas à grandir avec le texte */
+  --cible: 44px;       /* cible tactile minimale */
+  --rayon: 6px;
+  --largeur-max: 72rem;
+}
+
+
+/* 2. Bases
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: var(--text-base);
+  font-weight: var(--regular);
+  line-height: 1.6;
+  color: var(--texte);
+  background-color: var(--fond);
+  overflow-wrap: break-word; /* zoom 200 % : un mot trop long se coupe au lieu de déborder */
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Les petites icônes restent dans la ligne de texte */
+.icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--space-3);
+  font-family: var(--police-titres);
+  font-weight: var(--extrabold);
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: var(--text-2xl);
+}
+
+h2 {
+  font-size: var(--text-xl);
+}
+
+h3 {
+  font-size: var(--text-lg);
+  font-weight: var(--bold);
+}
+
+p,
+ul,
+ol,
+dl,
+figure,
+blockquote {
+  margin: 0 0 var(--space-3);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.15em;
+}
+
+/* Focus visible partout, au clavier seulement */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Le contenu ne touche pas les bords ; les fonds de section, eux, vont jusqu'aux bords */
+main > * {
+  padding-inline: var(--gouttiere);
+}
+
+
+/* 3. Blocs — dans l'ordre d'apparition sur la page
+   -------------------------------------------------------------------------- */
+/* (étapes 3 et 4 : en-tête, menu, pied de page) */
+
+
+/* 4. Utilitaires
+   -------------------------------------------------------------------------- */
+
+/* Masqué à l'écran, lu par les lecteurs d'écran */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Moins d'animations si l'utilisateur l'a demandé */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
