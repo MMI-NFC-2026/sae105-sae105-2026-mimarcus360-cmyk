@@ -1,11 +1,173 @@
 <!DOCTYPE html>
+<!--
+  IA : HTML généré avec Claude Opus 5.5 (Anthropic) le 9 décembre 2026, relu et validé par Marcus MICHEL.
+  Prompt (RCTF, résumé) : lead intégrateur qui accompagne un junior ; écrire le HTML5 sémantique,
+  accessible et valide W3C des 7 pages du site Clé de 15 (charte Artisanal chaleureux), avec les textes
+  de CONTENU.md conservés à l'identique et une structure prête pour la bichromie des photos.
+  Trace complète : NOTES.md, section « L’IA ».
+-->
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Régler ses freins à disque — Atelier intermédiaire — Clé de 15</title>
+    <meta name="description" content="Atelier intermédiaire du mercredi 20 janvier 2027 à Montbéliard : recentrer un étrier, contrôler l’usure des plaquettes.">
+
+    <link rel="icon" href="assets/favicons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header">
+      <a class="logo" href="index.html">
+        <img src="assets/icons/logo.svg" alt="" width="32" height="32">
+        Clé de 15
+      </a>
+
+      <button class="menu-button" type="button" popovertarget="menu">
+        <img src="assets/icons/menu.svg" alt="Ouvrir le menu" width="32" height="32">
+      </button>
+
+      <nav class="menu" id="menu" popover aria-label="Menu principal">
+        <button class="menu-close" type="button" popovertarget="menu" popovertargetaction="hide">
+          <img src="assets/icons/x.svg" alt="Fermer le menu" width="24" height="24">
+        </button>
+        <ul class="menu-list">
+          <li><a href="ateliers.html">Les ateliers</a></li>
+          <li><a href="association.html">L’association</a></li>
+          <li><a href="contact.html">Contact et adhésion</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenu">
+      <nav class="breadcrumb" aria-label="Fil d’Ariane">
+        <ol>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="ateliers.html">Les ateliers</a></li>
+          <li aria-current="page">Régler ses freins à disque</li>
+        </ol>
+      </nav>
+
+      <article class="workshop">
+        <header class="workshop-header">
+          <p class="tag tag--intermediaire">Intermédiaire</p>
+          <h1>Régler ses freins à disque</h1>
+          <p class="lead">Un frein qui frotte, qui couine ou qui freine mal se règle presque toujours en dix minutes. Encore faut-il savoir où regarder.</p>
+        </header>
+
+        <figure class="workshop-photo">
+          <div class="duotone">
+            <img src="assets/img/item-4-regler-ses-freins.avif" alt="Gros plan sur un frein à disque monté sur la roue arrière d’un vélo vert" width="1920" height="1080" fetchpriority="high">
+          </div>
+          <figcaption>Recentrer l’étrier : une clé Allen de 5, et de la patience.</figcaption>
+        </figure>
+
+        <section class="infos" aria-labelledby="infos-titre">
+          <h2 class="visually-hidden" id="infos-titre">Infos pratiques</h2>
+          <dl>
+            <div>
+              <dt>Date</dt>
+              <dd><time datetime="2027-01-20">mercredi 20 janvier 2027</time></dd>
+            </div>
+            <div>
+              <dt>Horaire</dt>
+              <dd><time datetime="18:00">18 h</time> – <time datetime="20:00">20 h</time></dd>
+            </div>
+            <div>
+              <dt>Lieu</dt>
+              <dd>L’atelier, 14 rue de la Côte, Montbéliard</dd>
+            </div>
+            <div>
+              <dt>Places</dt>
+              <dd>8, il en reste 5</dd>
+            </div>
+            <div>
+              <dt>Tarif</dt>
+              <dd>gratuit pour les adhérents, 5 € sinon</dd>
+            </div>
+          </dl>
+          <p><a class="btn" href="contact.html">S’inscrire à cet atelier <img class="icon" src="assets/icons/arrow-right.svg" alt="" width="16" height="16"></a></p>
+        </section>
+
+        <section class="section" aria-labelledby="apprendre-titre">
+          <h2 id="apprendre-titre">Ce que vous allez apprendre</h2>
+          <ul class="checklist">
+            <li>Reconnaître un frein mécanique d’un frein hydraulique</li>
+            <li>Recentrer un étrier qui frotte</li>
+            <li>Contrôler l’usure des plaquettes</li>
+            <li>Savoir quand il faut purger (et quand il ne faut pas y toucher)</li>
+          </ul>
+        </section>
+
+        <section class="section" aria-labelledby="apporter-titre">
+          <h2 id="apporter-titre">À apporter</h2>
+          <p>Votre vélo, propre si possible : un disque gras ne freine plus. Les plaquettes de rechange sont vendues à prix coûtant.</p>
+        </section>
+
+        <section class="section" aria-labelledby="images-titre">
+          <h2 id="images-titre">En images</h2>
+          <ul class="gallery">
+            <li>
+              <div class="duotone">
+                <img src="assets/img/galerie-1.avif" alt="Un mécanicien règle le guidon d’un VTT dans un atelier" width="1280" height="1920" loading="lazy">
+              </div>
+            </li>
+            <li>
+              <div class="duotone">
+                <img src="assets/img/galerie-2.avif" alt="Le mur d’un atelier vélo couvert d’outils, éclairé par des guirlandes, au-dessus d’un établi" width="1920" height="1440" loading="lazy">
+              </div>
+            </li>
+          </ul>
+        </section>
+      </article>
+
+      <section class="section" aria-labelledby="autre-titre">
+        <h2 id="autre-titre">Un autre atelier ?</h2>
+        <ul class="cards">
+          <li data-niveau="debutant" data-mois="2027-01">
+            <article class="card">
+              <div class="duotone card-media">
+                <img src="assets/img/item-3-reparer-une-crevaison.avif" alt="Des mains serrent un rayon de roue avec une petite clé" width="1920" height="1278" loading="lazy">
+              </div>
+              <p class="tag tag--debutant">Débutant</p>
+              <h3 class="card-title"><a href="atelier-crevaison.html">Réparer une crevaison</a></h3>
+              <p class="card-meta"><img class="icon" src="assets/icons/calendar.svg" alt="" width="16" height="16"> <time datetime="2027-01-16">Sam. 16 janv.</time> · 10 h – 12 h</p>
+              <p class="card-meta"><img class="icon" src="assets/icons/map-pin.svg" alt="" width="16" height="16"> L’atelier, Montbéliard</p>
+            </article>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-brand">
+        <img src="assets/icons/logo-clair.svg" alt="" width="32" height="32">
+        Clé de 15
+      </p>
+      <p class="footer-tagline">Atelier vélo participatif</p>
+
+      <address class="footer-contact">
+        <ul>
+          <li><img class="icon" src="assets/icons/map-pin.svg" alt="" width="20" height="20"> 14 rue de la Côte, 25200 Montbéliard</li>
+          <li><img class="icon" src="assets/icons/clock.svg" alt="" width="20" height="20"> mercredi 17 h – 20 h · samedi 9 h 30 – 12 h 30</li>
+          <li><img class="icon" src="assets/icons/mail.svg" alt="" width="20" height="20"> Courriel : <a href="mailto:bonjour@cle-de-15.fr">bonjour@cle-de-15.fr</a></li>
+          <li><img class="icon" src="assets/icons/phone.svg" alt="" width="20" height="20"> Téléphone : <a href="tel:+33353010015">03 53 01 00 15</a></li>
+        </ul>
+      </address>
+
+      <nav class="footer-nav" aria-label="Liens du pied de page">
+        <ul>
+          <li><a href="ateliers.html">Les ateliers</a></li>
+          <li><a href="association.html">L’association</a></li>
+          <li><a href="contact.html">Contact et adhésion</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </nav>
+
+      <p class="copyright"><small>© 2027 Clé de 15 — association loi 1901</small></p>
+    </footer>
+  </body>
 </html>
