@@ -1,11 +1,137 @@
 <!DOCTYPE html>
+<!--
+  IA : HTML généré avec Claude Opus 5.5 (Anthropic) le 9 décembre 2026, relu et validé par Marcus MICHEL.
+  Prompt (RCTF, résumé) : lead intégrateur qui accompagne un junior ; écrire le HTML5 sémantique,
+  accessible et valide W3C des 7 pages du site Clé de 15 (charte Artisanal chaleureux), avec les textes
+  de CONTENU.md conservés à l'identique et une structure prête pour la bichromie des photos.
+  Trace complète : NOTES.md, section « L’IA ».
+-->
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact et adhésion — Clé de 15</title>
+    <meta name="description" content="Écrivez à Clé de 15 pour adhérer, vous inscrire à un atelier ou donner un vélo : un bénévole vous répond sous 48 heures.">
+
+    <link rel="icon" href="assets/favicons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header">
+      <a class="logo" href="index.html">
+        <img src="assets/icons/logo.svg" alt="" width="32" height="32">
+        Clé de 15
+      </a>
+
+      <button class="menu-button" type="button" popovertarget="menu">
+        <img src="assets/icons/menu.svg" alt="Ouvrir le menu" width="32" height="32">
+      </button>
+
+      <nav class="menu" id="menu" popover aria-label="Menu principal">
+        <button class="menu-close" type="button" popovertarget="menu" popovertargetaction="hide">
+          <img src="assets/icons/x.svg" alt="Fermer le menu" width="24" height="24">
+        </button>
+        <ul class="menu-list">
+          <li><a href="ateliers.html">Les ateliers</a></li>
+          <li><a href="association.html">L’association</a></li>
+          <li><a href="contact.html" aria-current="page">Contact et adhésion</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenu">
+      <nav class="breadcrumb" aria-label="Fil d’Ariane">
+        <ol>
+          <li><a href="index.html">Accueil</a></li>
+          <li aria-current="page">Contact et adhésion</li>
+        </ol>
+      </nav>
+
+      <div class="page-intro">
+        <h1>Contact et adhésion</h1>
+        <p class="lead">Une question, une inscription, un vélo à donner ? Écrivez-nous : un bénévole vous répond sous 48 heures.</p>
+      </div>
+
+      <form class="contact-form" action="#" method="post">
+        <!-- action : à brancher sur un service (Formspree, Netlify Forms…) -->
+        <p class="field">
+          <label for="contact-nom">Nom</label>
+          <input id="contact-nom" name="nom" type="text" autocomplete="name" required>
+        </p>
+        <p class="field">
+          <label for="contact-courriel">Courriel</label>
+          <input id="contact-courriel" name="courriel" type="email" autocomplete="email" aria-describedby="contact-courriel-aide" required>
+          <span class="field-help" id="contact-courriel-aide">Pour vous répondre — jamais transmis.</span>
+        </p>
+        <p class="field">
+          <label for="contact-telephone">Téléphone (facultatif)</label>
+          <input id="contact-telephone" name="telephone" type="tel" autocomplete="tel">
+        </p>
+        <p class="field">
+          <label for="contact-objet">Objet</label>
+          <select id="contact-objet" name="objet" required>
+            <option value="adhesion">Adhésion</option>
+            <option value="inscription">Inscription à un atelier</option>
+            <option value="don">Don de vélo</option>
+            <option value="autre">Autre</option>
+          </select>
+        </p>
+        <p class="field">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows="6" required></textarea>
+        </p>
+        <p class="field field--checkbox">
+          <input id="contact-rgpd" name="rgpd" type="checkbox" required>
+          <label for="contact-rgpd">J’accepte que mes données servent uniquement à traiter ma demande.</label>
+        </p>
+        <button class="btn" type="submit">Envoyer le message <img class="icon" src="assets/icons/send.svg" alt="" width="16" height="16"></button>
+      </form>
+
+      <section class="section find-us" aria-labelledby="trouver-titre">
+        <h2 id="trouver-titre">Nous trouver</h2>
+        <ul class="contact-list">
+          <li><img class="icon" src="assets/icons/map-pin.svg" alt="" width="20" height="20"> 14 rue de la Côte, 25200 Montbéliard</li>
+          <li><img class="icon" src="assets/icons/clock.svg" alt="" width="20" height="20"> mercredi 17 h – 20 h · samedi 9 h 30 – 12 h 30</li>
+          <li><img class="icon" src="assets/icons/mail.svg" alt="" width="20" height="20"> <a href="mailto:bonjour@cle-de-15.fr">bonjour@cle-de-15.fr</a></li>
+          <li><img class="icon" src="assets/icons/phone.svg" alt="" width="20" height="20"> <a href="tel:+33353010015">03 53 01 00 15</a></li>
+        </ul>
+        <figure class="map">
+          <!-- Plan d’accès : image à fournir (capture OpenStreetMap exportée). -->
+          <img src="assets/img/plan-acces.avif" alt="Plan d’accès à l’atelier Clé de 15, 14 rue de la Côte à Montbéliard" width="800" height="500" loading="lazy">
+          <figcaption><a href="https://www.openstreetmap.org/search?query=14%20rue%20de%20la%20C%C3%B4te%2025200%20Montb%C3%A9liard">Ouvrir le plan dans OpenStreetMap</a></figcaption>
+        </figure>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-brand">
+        <img src="assets/icons/logo-clair.svg" alt="" width="32" height="32">
+        Clé de 15
+      </p>
+      <p class="footer-tagline">Atelier vélo participatif</p>
+
+      <address class="footer-contact">
+        <ul>
+          <li><img class="icon" src="assets/icons/map-pin.svg" alt="" width="20" height="20"> 14 rue de la Côte, 25200 Montbéliard</li>
+          <li><img class="icon" src="assets/icons/clock.svg" alt="" width="20" height="20"> mercredi 17 h – 20 h · samedi 9 h 30 – 12 h 30</li>
+          <li><img class="icon" src="assets/icons/mail.svg" alt="" width="20" height="20"> Courriel : <a href="mailto:bonjour@cle-de-15.fr">bonjour@cle-de-15.fr</a></li>
+          <li><img class="icon" src="assets/icons/phone.svg" alt="" width="20" height="20"> Téléphone : <a href="tel:+33353010015">03 53 01 00 15</a></li>
+        </ul>
+      </address>
+
+      <nav class="footer-nav" aria-label="Liens du pied de page">
+        <ul>
+          <li><a href="ateliers.html">Les ateliers</a></li>
+          <li><a href="association.html">L’association</a></li>
+          <li><a href="contact.html">Contact et adhésion</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </nav>
+
+      <p class="copyright"><small>© 2027 Clé de 15 — association loi 1901</small></p>
+    </footer>
+  </body>
 </html>
