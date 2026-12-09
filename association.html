@@ -1,11 +1,140 @@
 <!DOCTYPE html>
+<!--
+  IA : HTML généré avec Claude Opus 5.5 (Anthropic) le 9 décembre 2026, relu et validé par Marcus MICHEL.
+  Prompt (RCTF, résumé) : lead intégrateur qui accompagne un junior ; écrire le HTML5 sémantique,
+  accessible et valide W3C des 7 pages du site Clé de 15 (charte Artisanal chaleureux), avec les textes
+  de CONTENU.md conservés à l'identique et une structure prête pour la bichromie des photos.
+  Trace complète : NOTES.md, section « L’IA ».
+-->
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>L’association — Clé de 15</title>
+    <meta name="description" content="Depuis 2019, Clé de 15 apprend aux habitants du Pays de Montbéliard à réparer leur vélo : histoire, équipe et partenaires.">
+
+    <link rel="icon" href="assets/favicons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header">
+      <a class="logo" href="index.html">
+        <img src="assets/icons/logo.svg" alt="" width="32" height="32">
+        Clé de 15
+      </a>
+
+      <button class="menu-button" type="button" popovertarget="menu">
+        <img src="assets/icons/menu.svg" alt="Ouvrir le menu" width="32" height="32">
+      </button>
+
+      <nav class="menu" id="menu" popover aria-label="Menu principal">
+        <button class="menu-close" type="button" popovertarget="menu" popovertargetaction="hide">
+          <img src="assets/icons/x.svg" alt="Fermer le menu" width="24" height="24">
+        </button>
+        <ul class="menu-list">
+          <li><a href="ateliers.html">Les ateliers</a></li>
+          <li><a href="association.html" aria-current="page">L’association</a></li>
+          <li><a href="contact.html">Contact et adhésion</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenu">
+      <nav class="breadcrumb" aria-label="Fil d’Ariane">
+        <ol>
+          <li><a href="index.html">Accueil</a></li>
+          <li aria-current="page">L’association</li>
+        </ol>
+      </nav>
+
+      <div class="page-intro">
+        <h1>L’association</h1>
+        <p class="lead">Depuis 2019, Clé de 15 apprend aux habitants du Pays de Montbéliard à réparer leur vélo eux-mêmes. Une centaine d’adhérents, quinze bénévoles, un local de 80 m².</p>
+      </div>
+
+      <figure class="video">
+        <!-- Vidéo Pexels (« bicycle repair workshop ») à exporter en MP4 + sous-titres WebVTT + image d’affiche. -->
+        <video controls preload="none" width="800" height="450" poster="assets/img/video-affiche.avif">
+          <source src="assets/video/atelier.mp4" type="video/mp4">
+          <track kind="subtitles" src="assets/video/atelier.vtt" srclang="fr" label="Français" default>
+          <p>Votre navigateur ne lit pas cette vidéo. <a href="assets/video/atelier.mp4">Télécharger la vidéo</a>.</p>
+        </video>
+        <figcaption>Un samedi matin à l’atelier — 1 min 30, sous-titrée</figcaption>
+      </figure>
+
+      <section class="section" aria-labelledby="histoire-titre">
+        <h2 id="histoire-titre">Notre histoire</h2>
+        <p>Tout a commencé dans un garage prêté par une voisine, avec trois caisses à outils et une conviction : un vélo qui dort dans une cave est souvent un vélo qu’on ne sait pas réparer.</p>
+        <p>En 2021, la ville nous confie un ancien local commercial rue de la Côte. Nous y avons installé six postes de travail, un stock de pièces de réemploi et une bibliothèque de prêt d’outils.</p>
+      </section>
+
+      <figure class="quote">
+        <blockquote>
+          <p>« On ne répare pas les vélos des gens. On leur apprend à le faire, et ça change tout. »</p>
+        </blockquote>
+        <figcaption>— Martine Roux, cofondatrice</figcaption>
+      </figure>
+
+      <section class="section" aria-labelledby="equipe-titre">
+        <h2 id="equipe-titre">L’équipe</h2>
+        <ul class="team">
+          <li>
+            <h3>Martine Roux</h3>
+            <p>Présidente, cofondatrice</p>
+          </li>
+          <li>
+            <h3>Karim Benali</h3>
+            <p>Mécanicien bénévole, responsable des ateliers</p>
+          </li>
+          <li>
+            <h3>Léa Morel</h3>
+            <p>Coordinatrice</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="partenaires-titre">
+        <h2 id="partenaires-titre">Nos partenaires</h2>
+        <!-- Partenaires fictifs : quand les logos seront dessinés, remplacer chaque nom par
+             <img src="assets/img/partenaires/....svg" alt="Nom du partenaire" width="…" height="…">. -->
+        <ul class="partners">
+          <li>Collectif Rayons de Soleil</li>
+          <li>Fonds associatif Doubs Solidaire</li>
+          <li>Épicerie La Musette</li>
+          <li>Lycée des Deux-Rives</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-brand">
+        <img src="assets/icons/logo-clair.svg" alt="" width="32" height="32">
+        Clé de 15
+      </p>
+      <p class="footer-tagline">Atelier vélo participatif</p>
+
+      <address class="footer-contact">
+        <ul>
+          <li><img class="icon" src="assets/icons/map-pin.svg" alt="" width="20" height="20"> 14 rue de la Côte, 25200 Montbéliard</li>
+          <li><img class="icon" src="assets/icons/clock.svg" alt="" width="20" height="20"> mercredi 17 h – 20 h · samedi 9 h 30 – 12 h 30</li>
+          <li><img class="icon" src="assets/icons/mail.svg" alt="" width="20" height="20"> Courriel : <a href="mailto:bonjour@cle-de-15.fr">bonjour@cle-de-15.fr</a></li>
+          <li><img class="icon" src="assets/icons/phone.svg" alt="" width="20" height="20"> Téléphone : <a href="tel:+33353010015">03 53 01 00 15</a></li>
+        </ul>
+      </address>
+
+      <nav class="footer-nav" aria-label="Liens du pied de page">
+        <ul>
+          <li><a href="ateliers.html">Les ateliers</a></li>
+          <li><a href="association.html">L’association</a></li>
+          <li><a href="contact.html">Contact et adhésion</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </nav>
+
+      <p class="copyright"><small>© 2027 Clé de 15 — association loi 1901</small></p>
+    </footer>
+  </body>
 </html>
