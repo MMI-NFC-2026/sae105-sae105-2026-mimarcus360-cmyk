@@ -1,11 +1,118 @@
 <!DOCTYPE html>
+<!--
+  IA : HTML généré avec Claude Opus 5.5 (Anthropic) le 9 décembre 2026, relu et validé par Marcus MICHEL.
+  Prompt (RCTF, résumé) : lead intégrateur qui accompagne un junior ; écrire le HTML5 sémantique,
+  accessible et valide W3C des 7 pages du site Clé de 15 (charte Artisanal chaleureux), avec les textes
+  de CONTENU.md conservés à l'identique et une structure prête pour la bichromie des photos.
+  Trace complète : NOTES.md, section « L’IA ».
+-->
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mentions légales — Clé de 15</title>
+    <meta name="description" content="Mentions légales du site de l’association Clé de 15 : éditeur, hébergement, données personnelles et crédits.">
+
+    <link rel="icon" href="assets/favicons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header">
+      <a class="logo" href="index.html">
+        <img src="assets/icons/logo.svg" alt="" width="32" height="32">
+        Clé de 15
+      </a>
+
+      <button class="menu-button" type="button" popovertarget="menu">
+        <img src="assets/icons/menu.svg" alt="Ouvrir le menu" width="32" height="32">
+      </button>
+
+      <nav class="menu" id="menu" popover aria-label="Menu principal">
+        <button class="menu-close" type="button" popovertarget="menu" popovertargetaction="hide">
+          <img src="assets/icons/x.svg" alt="Fermer le menu" width="24" height="24">
+        </button>
+        <ul class="menu-list">
+          <li><a href="ateliers.html">Les ateliers</a></li>
+          <li><a href="association.html">L’association</a></li>
+          <li><a href="contact.html">Contact et adhésion</a></li>
+          <li><a href="mentions-legales.html" aria-current="page">Mentions légales</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenu">
+      <nav class="breadcrumb" aria-label="Fil d’Ariane">
+        <ol>
+          <li><a href="index.html">Accueil</a></li>
+          <li aria-current="page">Mentions légales</li>
+        </ol>
+      </nav>
+
+      <h1>Mentions légales</h1>
+
+      <section class="section" aria-labelledby="editeur-titre">
+        <h2 id="editeur-titre">Éditeur du site</h2>
+        <p>Association Clé de 15, loi 1901, 14 rue de la Côte, 25200 Montbéliard. Directrice de la publication : Martine Roux.</p>
+      </section>
+
+      <section class="section" aria-labelledby="hebergement-titre">
+        <h2 id="hebergement-titre">Hébergement</h2>
+        <!-- À remplacer par l’hébergeur réel (nom, adresse) dès la première mise en ligne. -->
+        <p>[À compléter : l’hébergeur réel de votre site, son adresse.]</p>
+      </section>
+
+      <section class="section" aria-labelledby="donnees-titre">
+        <h2 id="donnees-titre">Données personnelles</h2>
+        <p>Les données du formulaire de contact servent uniquement à répondre à votre demande. Elles ne sont ni cédées ni conservées au-delà d’un an. Vous pouvez demander leur suppression à <a href="mailto:bonjour@cle-de-15.fr">bonjour@cle-de-15.fr</a>.</p>
+      </section>
+
+      <section class="section" aria-labelledby="credits-titre">
+        <h2 id="credits-titre">Crédits</h2>
+        <!-- Vidéo et polices : à compléter quand elles seront choisies. -->
+        <p>Site réalisé par Marcus MICHEL, étudiant·e en BUT MMI, dans le cadre d’une SAÉ — client fictif. Photographies : Anton Savinov, Atul Pandey, Egor Myznik, streetsh, Tom Conway, Bohdan Kadun et camera obscura, sur Unsplash. Vidéo : [auteur, Pexels]. Polices : [noms et licence]. Icônes : Lucide (licence ISC).</p>
+        <h3>Photographies (licence Unsplash)</h3>
+        <ul class="credits">
+          <li><code>accroche</code> : Photo de <a href="https://unsplash.com/@tonchik?utm_source=sae105_kit&amp;utm_medium=referral">Anton Savinov</a> sur <a href="https://unsplash.com/photos/a-man-working-on-a-bike-in-a-bike-shop-oMpzHtd5qB0?utm_source=sae105_kit&amp;utm_medium=referral">Unsplash</a></li>
+          <li><code>item-1-devoiler-une-roue</code> : Photo de <a href="https://unsplash.com/@tonchik?utm_source=sae105_kit&amp;utm_medium=referral">Anton Savinov</a> sur <a href="https://unsplash.com/photos/a-bicycle-is-sitting-on-a-table-in-a-bike-shop-rwZpsSZuKuE?utm_source=sae105_kit&amp;utm_medium=referral">Unsplash</a></li>
+          <li><code>item-2-bien-eclaire-bien-vu</code> : Photo de <a href="https://unsplash.com/@iatulp?utm_source=sae105_kit&amp;utm_medium=referral">Atul Pandey</a> sur <a href="https://unsplash.com/photos/cyclist-blurred-by-motion-at-night-with-light-streaks-pCS5gimk5B8?utm_source=sae105_kit&amp;utm_medium=referral">Unsplash</a></li>
+          <li><code>item-3-reparer-une-crevaison</code> : Photo de <a href="https://unsplash.com/@vonshnauzer?utm_source=sae105_kit&amp;utm_medium=referral">Egor Myznik</a> sur <a href="https://unsplash.com/photos/person-in-black-jacket-holding-bicycle-wheel-GKLmVfcXl0o?utm_source=sae105_kit&amp;utm_medium=referral">Unsplash</a></li>
+          <li><code>item-4-regler-ses-freins</code> : Photo de <a href="https://unsplash.com/@streetsh?utm_source=sae105_kit&amp;utm_medium=referral">streetsh</a> sur <a href="https://unsplash.com/photos/green-bicycle-wheel-with-tire-waGWs6nVVLw?utm_source=sae105_kit&amp;utm_medium=referral">Unsplash</a></li>
+          <li><code>item-5-entretenir-sa-transmission</code> : Photo de <a href="https://unsplash.com/@tecreate?utm_source=sae105_kit&amp;utm_medium=referral">Tom Conway</a> sur <a href="https://unsplash.com/photos/black-mountain-bike-gear-set-A7Qi_0oqOqA?utm_source=sae105_kit&amp;utm_medium=referral">Unsplash</a></li>
+          <li><code>item-6-atelier-libre</code> : Photo de <a href="https://unsplash.com/@tonchik?utm_source=sae105_kit&amp;utm_medium=referral">Anton Savinov</a> sur <a href="https://unsplash.com/photos/a-person-is-working-on-a-bike-in-a-bike-shop-RbjKpfcNENs?utm_source=sae105_kit&amp;utm_medium=referral">Unsplash</a></li>
+          <li><code>galerie-1</code> : Photo de <a href="https://unsplash.com/@kadunchick?utm_source=sae105_kit&amp;utm_medium=referral">Bohdan Kadun</a> sur <a href="https://unsplash.com/photos/a-man-working-on-a-bicycle-in-a-garage-WIsOienEXBM?utm_source=sae105_kit&amp;utm_medium=referral">Unsplash</a></li>
+          <li><code>galerie-2</code> : Photo de <a href="https://unsplash.com/@cameraobscura2000?utm_source=sae105_kit&amp;utm_medium=referral">camera obscura</a> sur <a href="https://unsplash.com/photos/workshop-wall-with-tools-and-workbench-v-LAxH7JSzI?utm_source=sae105_kit&amp;utm_medium=referral">Unsplash</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-brand">
+        <img src="assets/icons/logo-clair.svg" alt="" width="32" height="32">
+        Clé de 15
+      </p>
+      <p class="footer-tagline">Atelier vélo participatif</p>
+
+      <address class="footer-contact">
+        <ul>
+          <li><img class="icon" src="assets/icons/map-pin.svg" alt="" width="20" height="20"> 14 rue de la Côte, 25200 Montbéliard</li>
+          <li><img class="icon" src="assets/icons/clock.svg" alt="" width="20" height="20"> mercredi 17 h – 20 h · samedi 9 h 30 – 12 h 30</li>
+          <li><img class="icon" src="assets/icons/mail.svg" alt="" width="20" height="20"> Courriel : <a href="mailto:bonjour@cle-de-15.fr">bonjour@cle-de-15.fr</a></li>
+          <li><img class="icon" src="assets/icons/phone.svg" alt="" width="20" height="20"> Téléphone : <a href="tel:+33353010015">03 53 01 00 15</a></li>
+        </ul>
+      </address>
+
+      <nav class="footer-nav" aria-label="Liens du pied de page">
+        <ul>
+          <li><a href="ateliers.html">Les ateliers</a></li>
+          <li><a href="association.html">L’association</a></li>
+          <li><a href="contact.html">Contact et adhésion</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </nav>
+
+      <p class="copyright"><small>© 2027 Clé de 15 — association loi 1901</small></p>
+    </footer>
+  </body>
 </html>
