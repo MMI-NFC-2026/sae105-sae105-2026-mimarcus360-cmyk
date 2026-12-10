@@ -10,8 +10,10 @@ validation W3C : une erreur sur le select obligatoire du formulaire, corrigée.
 ## Le HTML
 
 ## Le CSS
+les variables reprises de Figma, les rôles (--fond, --texte…) plutôt que les couleurs directes, le mobile d'abord.
 
 ## Le défi de ma charte
+la technique de la bichromie (niveaux de gris, screen sur le brun #66220a, calque pêche en multiply). Ajoute la difficulté rencontrée : sans la couleur #66220a (absente des variables Figma), les photos sortaient noires.
 
 ## L’accessibilité
 les alt de CONTENU.md ne décrivaient pas les photos fournies : je les ai réécrits pour décrire ce qu'on voit vraiment ;

@@ -244,7 +244,7 @@ a {
   cursor: pointer;
 }
 
-/* Menu : popover plein écran sur mobile, fond vert foncé */
+/* Menu : popover plein écran sur mobile, fond vert foncé (maquette « État — menu ouvert ») */
 .menu {
   inset: 0;
   width: 100%;
@@ -255,18 +255,24 @@ a {
   padding: var(--space-2) var(--gouttiere) var(--space-5);
   border: 0;
   background-color: var(--fond-sombre);
-  color: var(--texte-accent-sur-sombre); /* « Couleur section menu » : pêche */
+  color: var(--texte-sur-sombre);
+}
+
+/* Haut du menu : même place que l'en-tête, logo clair à gauche, croix à droite */
+.menu-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .menu-close {
-  display: grid;
-  margin-left: auto;
+  display: inline-grid;
 }
 
 /* Une icône en <img> ne prend pas la couleur du texte :
    sur le fond sombre, on éclaircit la croix (proche du crème). */
 .menu-close img {
-  filter: invert(96%) sepia(6%) saturate(300%) brightness(102%);
+  filter: brightness(0) invert(94%) sepia(8%) saturate(250%);
 }
 
 .menu-list {
@@ -277,19 +283,18 @@ a {
 
 .menu-list a {
   display: block;
-  padding-block: var(--space-3);
-  border-bottom: 1px solid color-mix(in srgb, var(--texte-accent-sur-sombre) 25%, transparent);
+  padding-block: var(--space-2);
   font-family: var(--police-titres);
-  font-size: var(--text-xl); /* « Size menu section » : 32 px */
+  font-size: var(--text-xl);          /* « Size menu section » : 32 px */
   font-weight: var(--extrabold);
   text-decoration: none;
 }
 
-/* Page en cours : repérée autrement que par la couleur seule */
-.menu-list a[aria-current="page"] {
+/* Page ou rubrique en cours : pêche et soulignée (pas seulement la couleur) */
+.menu-list a[aria-current] {
+  color: var(--texte-accent-sur-sombre); /* « Couleur section menu » : pêche */
   text-decoration: underline;
   text-decoration-thickness: 3px;
-  text-decoration-color: var(--accent);
   text-underline-offset: 0.2em;
 }
 
@@ -346,7 +351,7 @@ main > * {
 
 /* Flèche noire passée en clair sur le bouton terre cuite */
 .btn .icon {
-  filter: invert(96%) sepia(6%) saturate(300%) brightness(102%);
+  filter: brightness(0) invert(94%) sepia(8%) saturate(250%);
 }
 
 /* Bouton vide : contour et texte encre (« Couleur tracé bouton vide ») */
@@ -546,6 +551,118 @@ main > * {
   margin: 0;
 }
 
+/* Fil d'Ariane — « size texte fil d'arianne » : 14 px, gris-brun */
+.breadcrumb {
+  padding-top: var(--space-3);
+  color: var(--texte-secondaire);
+  font-size: var(--text-sm);
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Le « / » est décoratif : ajouté en CSS, il n'est pas lu comme du contenu */
+.breadcrumb li + li::before {
+  content: "/";
+  margin-inline: var(--space-2);
+}
+
+/* Fiche d'atelier */
+.workshop-header {
+  padding-top: var(--space-4);
+}
+
+.workshop-header h1 {
+  margin-top: var(--space-3);
+}
+
+.workshop-photo {
+  margin-block: var(--space-4);
+}
+
+/* Légende — « Size legende » 14 px, « Couleur texte legende » gris-brun */
+figcaption {
+  margin-top: var(--space-2);
+  color: var(--texte-secondaire);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+/* Dans la fiche, les sections se suivent : espacement plus serré */
+.workshop .section {
+  padding-block: var(--space-3);
+}
+
+/* Infos pratiques : bloc beige arrondi */
+.infos dl {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-4);
+  border-radius: 12px;
+  background-color: var(--fond-alt);
+}
+
+.infos dl > div + div {
+  margin-top: var(--space-3);
+}
+
+.infos dt {
+  color: var(--texte-secondaire);     /* « Couleur titre info pratique » */
+  font-size: var(--text-sm);          /* 14 px */
+  font-weight: var(--bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.infos dd {
+  margin: 0;
+  font-size: var(--text-base);        /* « Size texte info pratique » : 16 px */
+  font-weight: var(--bold);
+}
+
+/* Liste à coches vertes — « Couleur signe validé » #2E6A4E
+   La coche est dessinée en CSS : décorative, elle n'est pas lue. */
+.checklist {
+  padding: 0;
+  list-style: none;
+}
+
+.checklist li {
+  position: relative;
+  margin-bottom: var(--space-3);
+  padding-left: var(--space-5);
+}
+
+.checklist li::before {
+  content: "";
+  position: absolute;
+  top: 0.35em;
+  left: 0.2em;
+  width: 0.9em;
+  height: 0.45em;
+  border-bottom: 2px solid var(--valide);
+  border-left: 2px solid var(--valide);
+  transform: rotate(-45deg);
+}
+
+/* Galerie : deux photos côte à côte */
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.gallery img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
 /* Pied de page — fond vert foncé */
 .site-footer {
   padding: var(--space-5) var(--gouttiere) var(--space-4);
@@ -565,7 +682,7 @@ main > * {
 }
 
 .footer-tagline {
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-1);
   font-weight: var(--bold);
 }
 
@@ -580,23 +697,32 @@ main > * {
   list-style: none;
 }
 
-/* L'icône est placée dans la marge gauche : le texte garde ses espaces normaux
-   (un display: flex sur le li ajouterait un écart entre « Courriel : » et le lien). */
 .footer-contact li {
-  position: relative;
-  margin-bottom: var(--space-2);
-  padding-left: calc(20px + var(--space-2));
+  margin-bottom: var(--space-1);
+}
+
+/* Courriel et téléphone : un peu d'air au-dessus, icône dans la ligne */
+.footer-contact li:nth-child(3) {
+  margin-top: var(--space-3);
 }
 
 .footer-contact .icon {
-  position: absolute;
-  top: 0.15em;
-  left: 0;
+  margin: -0.15em var(--space-2) 0 0;
 }
 
-/* Icônes sombres en <img> : éclaircies sur le fond vert (proche du crème) */
+/* Icônes en <img> : brightness(0) les rend noires quelle que soit leur couleur,
+   puis invert + sepia les passent en crème sur le fond vert */
 .site-footer .icon {
-  filter: invert(96%) sepia(6%) saturate(300%) brightness(102%);
+  filter: brightness(0) invert(94%) sepia(8%) saturate(250%);
+}
+
+/* Liens du pied de page : pas soulignés (maquette), soulignés au survol */
+.site-footer a {
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
 }
 
 .footer-nav {
@@ -640,7 +766,7 @@ main > * {
 
   /* Plus de bouton : la navigation s'affiche en ligne */
   .menu-button,
-  .menu-close {
+  .menu-top {
     display: none;
   }
 
@@ -664,10 +790,15 @@ main > * {
 
   .menu-list a {
     padding-block: var(--space-2);
-    border: 0;
     font-family: var(--police-texte);
     font-size: var(--text-base);
     font-weight: var(--bold);
+  }
+
+  /* Sur fond crème, le pêche ne se lit pas : la rubrique en cours garde l'encre, soulignée en terre cuite */
+  .menu-list a[aria-current] {
+    color: inherit;
+    text-decoration-color: var(--accent);
   }
 
   /* En-tête et pied de page alignés sur la même largeur que le contenu */

@@ -30,14 +30,20 @@
       </button>
 
       <nav class="menu" id="menu" popover aria-label="Menu principal">
-        <button class="menu-close" type="button" popovertarget="menu" popovertargetaction="hide">
-          <img src="assets/icons/fermer.svg" alt="Fermer le menu" width="24" height="24">
-        </button>
+        <div class="menu-top">
+          <a class="logo" href="index.html">
+            <img src="assets/icons/logo-clair.svg" alt="" width="32" height="32">
+            Clé de 15
+          </a>
+          <button class="menu-close" type="button" popovertarget="menu" popovertargetaction="hide">
+            <img src="assets/icons/fermer.svg" alt="Fermer le menu" width="24" height="24">
+          </button>
+        </div>
         <ul class="menu-list">
+          <li><a href="index.html">Accueil</a></li>
           <li><a href="ateliers.html">Les ateliers</a></li>
           <li><a href="association.html">L’association</a></li>
           <li><a href="contact.html" aria-current="page">Contact et adhésion</a></li>
-          <li><a href="mentions-legales.html">Mentions légales</a></li>
         </ul>
       </nav>
     </header>
@@ -115,10 +121,10 @@
 
       <address class="footer-contact">
         <ul>
-          <li><img class="icon" src="assets/icons/lieu.svg" alt="" width="20" height="20"> 14 rue de la Côte, 25200 Montbéliard</li>
-          <li><img class="icon" src="assets/icons/horloge.svg" alt="" width="20" height="20"> mercredi 17 h – 20 h · samedi 9 h 30 – 12 h 30</li>
-          <li><img class="icon" src="assets/icons/courriel.svg" alt="" width="20" height="20"> Courriel : <a href="mailto:bonjour@cle-de-15.fr">bonjour@cle-de-15.fr</a></li>
-          <li><img class="icon" src="assets/icons/telephone.svg" alt="" width="20" height="20"> Téléphone : <a href="tel:+33353010015">03 53 01 00 15</a></li>
+          <li>14 rue de la Côte, 25200 Montbéliard</li>
+          <li>mercredi 17 h – 20 h · samedi 9 h 30 – 12 h 30</li>
+          <li><img class="icon" src="assets/icons/courriel.svg" alt="" width="20" height="20"> <span class="visually-hidden">Courriel : </span><a href="mailto:bonjour@cle-de-15.fr">bonjour@cle-de-15.fr</a></li>
+          <li><img class="icon" src="assets/icons/telephone.svg" alt="" width="20" height="20"> <span class="visually-hidden">Téléphone : </span><a href="tel:+33353010015">03 53 01 00 15</a></li>
         </ul>
       </address>
 
