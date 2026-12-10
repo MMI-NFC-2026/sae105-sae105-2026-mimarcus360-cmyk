@@ -745,6 +745,87 @@ figcaption {
   object-fit: cover;
 }
 
+/* Pages intérieures : les sections se suivent de plus près que sur l'accueil */
+.page-intro ~ .section {
+  padding-block: var(--space-3);
+}
+
+/* Page L'association */
+
+/* Citation : bloc vert foncé arrondi, en retrait des bords de la page */
+.quote {
+  margin: var(--space-4) max(var(--gouttiere), (100% - var(--largeur-max)) / 2);
+  padding: var(--space-4);
+  border-radius: 12px;
+  background-color: var(--fond-sombre);
+  color: var(--texte-sur-sombre);       /* « Couleur texte citation » : crème */
+}
+
+.quote blockquote {
+  margin: 0;
+}
+
+.quote blockquote p {
+  margin-bottom: var(--space-3);
+  font-family: var(--police-titres);
+  font-size: var(--text-lg);
+  font-weight: var(--bold);
+  line-height: 1.25;
+}
+
+.quote figcaption {
+  margin: 0;
+  color: var(--texte-accent-sur-sombre); /* « color legende citation » : pêche */
+  font-size: var(--text-base);           /* « Size citation legende » : 16 px */
+  font-weight: var(--bold);
+}
+
+/* L'équipe : nom en gras, rôle en gris-brun */
+.team {
+  padding: 0;
+  list-style: none;
+}
+
+.team li + li {
+  margin-top: var(--space-3);
+}
+
+.team h3 {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: var(--text-base);
+  font-weight: var(--bold);
+  line-height: 1.4;
+}
+
+.team p {
+  margin: 0;
+  color: var(--texte-secondaire);
+  font-size: var(--text-sm);
+  font-weight: var(--bold);
+}
+
+/* Partenaires : cases en attente des logos, deux par ligne */
+.partners {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.partners li {
+  display: grid;
+  place-items: center;
+  min-height: 5rem;
+  padding: var(--space-2);
+  border-radius: 8px;
+  background-color: var(--fond-alt);
+  color: var(--texte-secondaire);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
 /* Pied de page — fond vert foncé */
 .site-footer {
   padding: var(--space-5) var(--gouttiere) var(--space-4);
