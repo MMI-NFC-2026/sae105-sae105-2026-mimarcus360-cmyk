@@ -621,6 +621,82 @@ main > * {
   cursor: pointer;
 }
 
+/* Case à cocher : petite, à gauche de son label (le style des champs ne s'applique pas) */
+.field--checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.field--checkbox input {
+  flex-shrink: 0;
+  width: 1.25rem;
+  min-height: 0;
+  height: 1.25rem;
+  margin: 0.15em 0 0;
+  padding: 0;
+  accent-color: var(--accent);   /* la coche prend la couleur terre cuite */
+}
+
+.field--checkbox label {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: var(--text-sm);
+  font-weight: var(--regular);
+}
+
+/* Texte d'aide sous un champ (« Pour vous répondre — jamais transmis. ») */
+.field-help {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--texte-secondaire);
+  font-size: var(--text-sm);
+}
+
+/* Formulaire de contact : labels plus grands, comme sur la maquette */
+.contact-form {
+  margin-block: var(--space-4);
+}
+
+.contact-form .field:not(.field--checkbox) label {
+  font-family: var(--police-titres);
+  font-size: var(--text-md);
+  font-weight: var(--bold);
+}
+
+.contact-form textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+/* Nous trouver : liste sans puces, icônes sombres dans la ligne */
+.contact-list {
+  padding: 0;
+  list-style: none;
+}
+
+.contact-list li {
+  position: relative;
+  margin-bottom: var(--space-2);
+  padding-left: calc(20px + var(--space-2));
+}
+
+.contact-list .icon {
+  position: absolute;
+  top: 0.2em;
+  left: 0;
+  filter: brightness(0);   /* toutes les icônes en sombre, quelle que soit leur couleur */
+}
+
+.map {
+  margin-top: var(--space-4);
+}
+
+.map img {
+  width: 100%;
+  border-radius: 12px;
+}
+
 /* Filtres de la liste : bloc beige arrondi */
 .filters {
   margin-block: var(--space-4);
