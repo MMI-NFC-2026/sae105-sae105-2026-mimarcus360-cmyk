@@ -1,0 +1,8 @@
+<!-- Logo fictif dessiné pour le site Clé de 15 (SAÉ 105) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 46h14M46 46h14" stroke="#1d2b24" stroke-width="4"/>
+<path d="M14 46c6-14 30-14 36 0" stroke="#b93e12" stroke-width="4"/>
+<path d="M22 46v-6M32 46v-9M42 46v-6" stroke="#b93e12" stroke-width="2.5"/>
+<path d="M8 56c6-3 10-3 16 0s10 3 16 0 10-3 16 0" stroke="#1d2b24" stroke-width="2.5"/>
+<path d="M32 12c-5-3-11-3-15 0v14c4-3 10-3 15 0 5-3 11-3 15 0V12c-4-3-10-3-15 0zM32 12v14" stroke="#66220a" stroke-width="2.5"/>
+</svg>

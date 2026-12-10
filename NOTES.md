@@ -26,3 +26,4 @@ les icônes ont un alt="" parce qu'elles sont décoratives, le texte est juste �
 ## L’IA
 Vérifié moi-même : validation W3C des 7 pages, chemins des images, textes comparés à CONTENU.md.
 Corrigé : l'erreur du select signalée par le validateur, les alt qui ne correspondaient pas aux photos.
+Logos des 4 partenaires fictifs dessinés en SVG avec Claude.
