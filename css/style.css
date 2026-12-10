@@ -752,6 +752,17 @@ figcaption {
 
 /* Page L'association */
 
+/* Vidéo : coins arrondis comme les photos */
+.video {
+  margin-block: var(--space-4);
+}
+
+.video video {
+  width: 100%;
+  border-radius: 12px;
+  background-color: var(--fond-sombre);
+}
+
 /* Citation : bloc vert foncé arrondi, en retrait des bords de la page */
 .quote {
   margin: var(--space-4) max(var(--gouttiere), (100% - var(--largeur-max)) / 2);

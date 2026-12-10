@@ -62,13 +62,13 @@
       </div>
 
       <figure class="video">
-        <!-- Vidéo Pexels (« bicycle repair workshop ») à exporter en MP4 + sous-titres WebVTT + image d’affiche. -->
-        <video controls preload="none" width="800" height="450" poster="assets/img/video-affiche.avif">
+        <!-- Vidéo Pexels compressée : 4096 px → 1280 px, H.264 (CRF 28), sans piste son : 55 Mo → 1 Mo.
+             Pas de sous-titres : la vidéo n'a ni son ni parole. -->
+        <video controls preload="none" playsinline width="1280" height="676" poster="assets/img/video-affiche.avif">
           <source src="assets/video/atelier.mp4" type="video/mp4">
-          <track kind="subtitles" src="assets/video/atelier.vtt" srclang="fr" label="Français" default>
           <p>Votre navigateur ne lit pas cette vidéo. <a href="assets/video/atelier.mp4">Télécharger la vidéo</a>.</p>
         </video>
-        <figcaption>Un samedi matin à l’atelier — 1 min 30, sous-titrée</figcaption>
+        <figcaption>Un samedi matin à l’atelier — 23 s, sans son</figcaption>
       </figure>
 
       <section class="section" aria-labelledby="histoire-titre">
