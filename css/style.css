@@ -20,6 +20,7 @@
   --gris-brun: #5b564d;    /* Texte top page · fil d'Ariane · légendes · titre info pratique */
   --vert-valide: #2e6a4e;  /* Couleur signe validé */
   --blanc: #fff;           /* Couleur zone write (champs du formulaire) */
+  --brun-rouille: #66220a; /* ombres des photos en bichromie — mesuré sur la maquette (pas de variable Figma) */
 
   /* Rôles : dans les blocs, on n'utilise que ces noms-là.
      Contrastes calculés (WCAG, texte normal ≥ 4,5:1) :
@@ -41,6 +42,8 @@
   --etiquette: var(--peche);
   --bordure: var(--sable);
   --valide: var(--vert-valide);
+  --bichromie-ombres: var(--brun-rouille);
+  --bichromie-lumieres: var(--peche);
 
   /* Polices (fichiers ajoutés à l'étape 2) — la police de secours sert pendant le chargement */
   --police-titres: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
@@ -185,10 +188,6 @@ a {
   outline-offset: 3px;
 }
 
-/* Le contenu ne touche pas les bords ; les fonds de section, eux, vont jusqu'aux bords */
-main > * {
-  padding-inline: var(--gouttiere);
-}
 
 
 /* 3. Blocs — dans l'ordre d'apparition sur la page
@@ -294,7 +293,329 @@ main > * {
   text-underline-offset: 0.2em;
 }
 
-/* (étape 4 : pied de page) */
+/* Sections : le fond va d'un bord à l'autre, le contenu reste centré et limité en largeur */
+main > * {
+  padding-inline: max(var(--gouttiere), (100% - var(--largeur-max)) / 2);
+}
+
+.section,
+.hero,
+.testimonial,
+.cta {
+  padding-block: var(--space-5);
+}
+
+/* Étiquette en pastille (« Atelier vélo participatif », niveaux des ateliers) */
+.kicker,
+.tag {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  background-color: var(--etiquette);
+  color: var(--texte);
+  font-size: var(--text-sm);          /* « Size texte etiquette » : 14 px */
+  font-weight: var(--bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Texte d'introduction (« Texte top page ») */
+.lead {
+  color: var(--texte-secondaire);
+  font-size: var(--text-md);          /* 20 px */
+  line-height: 1.5;
+}
+
+/* Boutons-liens en pilule */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--cible);
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background-color: var(--accent);
+  color: var(--texte-sur-accent);
+  font: inherit;
+  font-weight: var(--bold);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Flèche noire passée en clair sur le bouton terre cuite */
+.btn .icon {
+  filter: invert(96%) sepia(6%) saturate(300%) brightness(102%);
+}
+
+/* Bouton vide : contour et texte encre (« Couleur tracé bouton vide ») */
+.btn--secondary {
+  border-color: var(--texte);
+  background-color: transparent;
+  color: var(--texte);
+}
+
+.btn--secondary .icon {
+  filter: none;
+}
+
+/* Défi de charte : photos en bichromie
+   1. le conteneur est brun rouille : il donne la couleur des ombres ;
+   2. la photo passe en niveaux de gris (filter) et s'éclaircit sur ce fond (mix-blend-mode: screen) ;
+   3. un calque pêche se multiplie par-dessus : il donne la couleur des lumières. */
+.duotone {
+  position: relative;
+  isolation: isolate;   /* les mélanges restent dans le conteneur */
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: var(--bichromie-ombres);
+}
+
+.duotone img {
+  width: 100%;
+  filter: grayscale(1) contrast(1.15);
+  mix-blend-mode: screen;
+}
+
+.duotone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--bichromie-lumieres);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Accroche */
+.hero h1 {
+  margin-top: var(--space-3);
+}
+
+.hero-media {
+  margin-top: var(--space-4);
+}
+
+/* Cartes d'ateliers — section sur fond beige */
+.section:has(.cards) {
+  background-color: var(--fond-alt);
+}
+
+.cards {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-4) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;      /* pour rendre toute la carte cliquable (voir .card-title a) */
+  height: 100%;
+  padding-bottom: var(--space-3);
+  border-radius: 12px;
+  background-color: var(--fond-carte);
+}
+
+.card-media {
+  margin-bottom: var(--space-3);
+  border-radius: 12px 12px 0 0;
+}
+
+.card-media img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.card > :not(.card-media) {
+  margin-inline: var(--space-3);
+}
+
+.card .tag {
+  margin-bottom: var(--space-2);
+}
+
+.card-title {
+  margin-bottom: var(--space-2);
+  font-family: var(--police-texte);
+  font-size: var(--text-md);          /* « Taille titre carte » : 20 px */
+  font-weight: var(--bold);
+}
+
+.card-title a {
+  text-decoration: none;
+}
+
+/* Le lien du titre couvre toute la carte : une seule cible, un seul arrêt au clavier */
+.card-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 12px;
+}
+
+.card-title a:hover {
+  text-decoration: underline;
+}
+
+.card:has(a:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.card-title a:focus-visible {
+  outline: none;   /* le contour est porté par la carte entière */
+}
+
+/* Pas de flex ici : il ajouterait un écart entre « Sam. 16 janv. » et « · 10 h » */
+.card-meta {
+  margin-bottom: var(--space-1);
+  color: var(--texte-secondaire);
+  font-size: var(--text-sm);          /* « Size Texte card » : 14 px */
+}
+
+.card-meta .icon {
+  margin: -0.15em var(--space-1) 0 0;
+}
+
+/* Comment ça marche — étapes numérotées */
+.steps {
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+}
+
+.steps li {
+  position: relative;
+  margin-bottom: var(--space-4);
+  padding-left: var(--space-5);
+  counter-increment: etape;
+}
+
+.steps li::before {
+  content: counter(etape);
+  position: absolute;
+  top: -0.15em;
+  left: 0;
+  color: var(--accent);               /* « Bouton + num » */
+  font-family: var(--police-titres);
+  font-size: var(--text-xl);          /* « Nombre texte » : 32 px */
+  font-weight: var(--extrabold);      /* « Chiffre » : ExtraBold */
+  line-height: 1;
+}
+
+.steps h3 {
+  margin-bottom: var(--space-1);
+  font-family: var(--police-texte);
+  font-size: var(--text-base);
+}
+
+.steps p {
+  margin: 0;
+  color: var(--texte-secondaire);
+}
+
+/* Témoignage — fond vert foncé */
+.testimonial {
+  background-color: var(--fond-sombre);
+  color: var(--texte-sur-sombre);     /* « Couleur texte citation » : crème */
+}
+
+.testimonial figure,
+.testimonial blockquote {
+  margin: 0;
+}
+
+.testimonial blockquote p {
+  font-family: var(--police-titres);
+  font-size: var(--text-lg);
+  font-weight: var(--bold);
+  line-height: 1.3;
+}
+
+.testimonial figcaption {
+  color: var(--texte-accent-sur-sombre); /* « color legende citation » : pêche */
+  font-size: var(--text-base);           /* « Size citation legende » : 16 px */
+  font-weight: var(--bold);
+}
+
+/* Appel final */
+.cta p:last-child {
+  margin: 0;
+}
+
+/* Pied de page — fond vert foncé */
+.site-footer {
+  padding: var(--space-5) var(--gouttiere) var(--space-4);
+  background-color: var(--fond-sombre);
+  color: var(--texte-sur-sombre);     /* « Color text footer » : crème */
+  font-size: var(--text-base);        /* « Size texte footer » : 16 px */
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+  font-family: var(--police-titres);
+  font-size: var(--text-lg);          /* « Size titre footer » : 24 px */
+  font-weight: var(--extrabold);
+}
+
+.footer-tagline {
+  margin-bottom: var(--space-4);
+  font-weight: var(--bold);
+}
+
+.footer-contact {
+  font-style: normal; /* <address> est en italique par défaut */
+}
+
+.footer-contact ul,
+.footer-nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* L'icône est placée dans la marge gauche : le texte garde ses espaces normaux
+   (un display: flex sur le li ajouterait un écart entre « Courriel : » et le lien). */
+.footer-contact li {
+  position: relative;
+  margin-bottom: var(--space-2);
+  padding-left: calc(20px + var(--space-2));
+}
+
+.footer-contact .icon {
+  position: absolute;
+  top: 0.15em;
+  left: 0;
+}
+
+/* Icônes sombres en <img> : éclaircies sur le fond vert (proche du crème) */
+.site-footer .icon {
+  filter: invert(96%) sepia(6%) saturate(300%) brightness(102%);
+}
+
+.footer-nav {
+  margin-block: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid color-mix(in srgb, var(--texte-sur-sombre) 25%, transparent);
+}
+
+.footer-nav a {
+  display: inline-block;
+  min-height: var(--cible); /* cible tactile de 44 px */
+  padding-block: var(--space-2);
+}
+
+.copyright {
+  margin: 0;
+  color: var(--texte-accent-sur-sombre); /* « Color texte mention légales » : pêche */
+  font-size: var(--text-sm);             /* « Size mention legales » : 14 px */
+}
 
 
 /* 4. Utilitaires
@@ -347,6 +668,71 @@ main > * {
     font-family: var(--police-texte);
     font-size: var(--text-base);
     font-weight: var(--bold);
+  }
+
+  /* En-tête et pied de page alignés sur la même largeur que le contenu */
+  .site-header,
+  .site-footer {
+    padding-inline: max(var(--gouttiere), (100% - var(--largeur-max)) / 2);
+  }
+
+  /* Accroche : texte à gauche, photo à droite */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-5);
+    align-items: center;
+  }
+
+  .hero > :not(.hero-media) {
+    grid-column: 1;
+  }
+
+  .hero .kicker {
+    justify-self: start; /* la pastille garde la largeur de son texte */
+  }
+
+  .hero-media {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    margin: 0;
+  }
+
+  /* Cartes et étapes sur trois colonnes */
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+  }
+
+  /* Pied de page sur deux colonnes : coordonnées à gauche, liens à droite */
+  .site-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-5);
+  }
+
+  .footer-brand,
+  .footer-tagline,
+  .footer-contact {
+    grid-column: 1;
+  }
+
+  .footer-nav {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .copyright {
+    grid-column: 1 / -1;
+    margin-top: var(--space-4);
   }
 }
 
