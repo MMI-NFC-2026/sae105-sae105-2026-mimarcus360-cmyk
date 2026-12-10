@@ -20,6 +20,7 @@
   --gris-brun: #5b564d;    /* Texte top page · fil d'Ariane · légendes · titre info pratique */
   --vert-valide: #2e6a4e;  /* Couleur signe validé */
   --blanc: #fff;           /* Couleur zone write (champs du formulaire) */
+  --sable-fonce: #857d70;  /* contour des champs : variante plus foncée de « Contour » pour atteindre 3:1 */
   --brun-rouille: #66220a; /* ombres des photos en bichromie — mesuré sur la maquette (pas de variable Figma) */
 
   /* Rôles : dans les blocs, on n'utilise que ces noms-là.
@@ -42,6 +43,7 @@
   --etiquette: var(--peche);
   --bordure: var(--sable);
   --valide: var(--vert-valide);
+  --bordure-champ: var(--sable-fonce);
   --bichromie-ombres: var(--brun-rouille);
   --bichromie-lumieres: var(--peche);
 
@@ -401,9 +403,15 @@ main > * {
   margin-top: var(--space-4);
 }
 
-/* Cartes d'ateliers — section sur fond beige */
-.section:has(.cards) {
+/* Cartes d'ateliers : fond beige seulement sur l'accueil (la section qui suit l'accroche) ;
+   sur la liste et les fiches, le fond reste crème */
+.hero + .section:has(.cards) {
   background-color: var(--fond-alt);
+}
+
+/* Liste des ateliers : le compteur suit de près les filtres */
+.section:has(> .counter) {
+  padding-top: var(--space-2);
 }
 
 .cards {
@@ -418,13 +426,14 @@ main > * {
   position: relative;      /* pour rendre toute la carte cliquable (voir .card-title a) */
   height: 100%;
   padding-bottom: var(--space-3);
+  border: 1px solid var(--bordure);   /* « Contour » sable : décoratif */
   border-radius: 12px;
   background-color: var(--fond-carte);
 }
 
 .card-media {
   margin-bottom: var(--space-3);
-  border-radius: 12px 12px 0 0;
+  border-radius: 11px 11px 0 0; /* 1 px de moins que la carte, à cause du contour */
 }
 
 .card-media img {
@@ -570,6 +579,79 @@ main > * {
 .breadcrumb li + li::before {
   content: "/";
   margin-inline: var(--space-2);
+}
+
+/* Formulaires : champs communs (filtres et contact) */
+.field {
+  margin-bottom: var(--space-3);
+}
+
+.field label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: var(--bold);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: var(--cible);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--bordure-champ); /* 3,1:1 sur beige, 4:1 sur blanc */
+  border-radius: 8px;
+  background-color: var(--fond-champ);
+  color: var(--texte);
+  font: inherit;
+}
+
+/* Liste déroulante : flèche dessinée en CSS à la place de celle du navigateur */
+.field select {
+  appearance: none;
+  padding-right: var(--space-5);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--texte) 50%),
+    linear-gradient(135deg, var(--texte) 50%, transparent 50%);
+  background-position:
+    right 1.25rem center,
+    right 0.9rem center;
+  background-size: 0.4rem 0.4rem;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+/* Filtres de la liste : bloc beige arrondi */
+.filters {
+  margin-block: var(--space-4);
+}
+
+.filters fieldset {
+  margin: 0;
+  padding: var(--space-4);
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--fond-alt);
+}
+
+.filters legend {
+  float: left;          /* la légende passe dans le bloc au lieu de chevaucher la bordure */
+  width: 100%;
+  margin-bottom: var(--space-3);
+  padding: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--bold);
+}
+
+/* Haut des pages intérieures : un peu d'air sous le fil d'Ariane */
+.page-intro,
+main > h1 {
+  padding-top: var(--space-4);
+}
+
+/* Compteur « 6 ateliers en janvier » */
+.counter {
+  margin-bottom: 0;
 }
 
 /* Fiche d'atelier */
