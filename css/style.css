@@ -918,6 +918,43 @@ figcaption {
   text-align: center;
 }
 
+/* Mentions légales : sections rapprochées, titres plus petits, texte en gris-brun */
+.legal {
+  padding-block: var(--space-3);
+}
+
+.legal h2 {
+  font-size: var(--text-lg);   /* 24 px */
+}
+
+.legal p {
+  color: var(--texte-secondaire);
+}
+
+/* Page 404 : tout est centré */
+.error-page {
+  padding-block: var(--space-5);
+  text-align: center;
+}
+
+.error-code {
+  margin: 0 0 var(--space-2);
+  color: var(--accent);
+  font-family: var(--police-titres);
+  font-size: var(--text-2xl);
+  font-weight: var(--extrabold);
+  line-height: 1;
+}
+
+.error-page .filters {
+  text-align: left;
+}
+
+/* Bouton pleine largeur */
+.btn--block {
+  width: 100%;
+}
+
 /* Pied de page — fond vert foncé */
 .site-footer {
   padding: var(--space-5) var(--gouttiere) var(--space-4);
@@ -1001,6 +1038,11 @@ figcaption {
 
 /* 4. Utilitaires
    -------------------------------------------------------------------------- */
+
+/* Un élément avec l'attribut hidden reste caché, même si un bloc lui donne un display */
+[hidden] {
+  display: none !important;
+}
 
 /* Masqué à l'écran, lu par les lecteurs d'écran */
 .visually-hidden {

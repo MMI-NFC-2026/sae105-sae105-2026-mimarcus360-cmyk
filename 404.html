@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!--
+  IA : HTML généré avec Claude Opus 5.5 (Anthropic) le 9 décembre 2026, relu et validé par Marcus MICHEL.
+  Prompt (RCTF, résumé) : lead intégrateur qui accompagne un junior ; écrire le HTML5 sémantique,
+  accessible et valide W3C des 7 pages du site Clé de 15 (charte Artisanal chaleureux), avec les textes
+  de CONTENU.md conservés à l'identique et une structure prête pour la bichromie des photos.
+  Trace complète : NOTES.md, section « L’IA ».
+-->
+<html lang="fr">
+  <head>
+    <!-- Page 404 : chemins depuis la racine du site (/), car elle peut s’afficher à n’importe quelle adresse. -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page introuvable — Clé de 15</title>
+    <meta name="description" content="Cette page n’existe pas ou plus sur le site de Clé de 15.">
+
+    <link rel="icon" href="/assets/favicons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header">
+      <a class="logo" href="/index.html">
+        <img src="/assets/icons/logo.svg" alt="" width="32" height="32">
+        Clé de 15
+      </a>
+
+      <button class="menu-button" type="button" popovertarget="menu">
+        <img src="/assets/icons/menu.svg" alt="Ouvrir le menu" width="32" height="32">
+      </button>
+
+      <nav class="menu" id="menu" popover aria-label="Menu principal">
+        <div class="menu-top">
+          <a class="logo" href="/index.html">
+            <img src="/assets/icons/logo-clair.svg" alt="" width="32" height="32">
+            Clé de 15
+          </a>
+          <button class="menu-close" type="button" popovertarget="menu" popovertargetaction="hide">
+            <img src="/assets/icons/fermer.svg" alt="Fermer le menu" width="24" height="24">
+          </button>
+        </div>
+        <ul class="menu-list">
+          <li><a href="/index.html">Accueil</a></li>
+          <li><a href="/ateliers.html" aria-current="true">Les ateliers</a></li>
+          <li><a href="/association.html">L’association</a></li>
+          <li><a href="/contact.html">Contact et adhésion</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenu">
+      <section class="error-page" aria-labelledby="erreur-titre">
+        <p class="error-code" aria-hidden="true">404</p>
+        <h1 id="erreur-titre">Oups ! Page introuvable</h1>
+        <p class="lead">La page que vous recherchez semble avoir disparu ou n’existe plus.</p>
+        <p>La page que vous recherchez est introuvable. Essayez de rechercher ce dont vous avez besoin, et reprenez votre navigation.</p>
+
+        <!-- Le formulaire envoie vers la liste des ateliers, qui applique les filtres (src/js/script.js) -->
+        <form class="filters" action="/ateliers.html" method="get">
+          <fieldset>
+            <legend>Vous cherchiez un atelier ?</legend>
+            <p class="field">
+              <label for="erreur-niveau">Niveau</label>
+              <select id="erreur-niveau" name="niveau">
+                <option value="tous">Tous</option>
+                <option value="debutant">Débutant</option>
+                <option value="intermediaire">Intermédiaire</option>
+                <option value="confirme">Confirmé</option>
+              </select>
+            </p>
+            <p class="field">
+              <label for="erreur-mois">Mois</label>
+              <select id="erreur-mois" name="mois">
+                <option value="2027-01">Janvier 2027</option>
+                <option value="2027-02">Février 2027</option>
+              </select>
+            </p>
+            <button class="btn btn--secondary" type="submit">Voir les ateliers <img class="icon" src="/assets/icons/fleche-noire.svg" alt="" width="16" height="16"></button>
+          </fieldset>
+        </form>
+
+        <p><a class="btn btn--block" href="/index.html">Retourner à l’accueil <img class="icon" src="/assets/icons/fleche-noire.svg" alt="" width="16" height="16"></a></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-brand">
+        <img src="/assets/icons/logo-clair.svg" alt="" width="32" height="32">
+        Clé de 15
+      </p>
+      <p class="footer-tagline">Atelier vélo participatif</p>
+
+      <address class="footer-contact">
+        <ul>
+          <li>14 rue de la Côte, 25200 Montbéliard</li>
+          <li>mercredi 17 h – 20 h · samedi 9 h 30 – 12 h 30</li>
+          <li><img class="icon" src="/assets/icons/courriel.svg" alt="" width="20" height="20"> <span class="visually-hidden">Courriel : </span><a href="mailto:bonjour@cle-de-15.fr">bonjour@cle-de-15.fr</a></li>
+          <li><img class="icon" src="/assets/icons/telephone.svg" alt="" width="20" height="20"> <span class="visually-hidden">Téléphone : </span><a href="tel:+33353010015">03 53 01 00 15</a></li>
+        </ul>
+      </address>
+
+      <nav class="footer-nav" aria-label="Liens du pied de page">
+        <ul>
+          <li><a href="/ateliers.html">Les ateliers</a></li>
+          <li><a href="/association.html">L’association</a></li>
+          <li><a href="/contact.html">Contact et adhésion</a></li>
+          <li><a href="/mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </nav>
+
+      <p class="copyright"><small>© 2027 Clé de 15 — association loi 1901</small></p>
+    </footer>
+  </body>
+</html>
