@@ -403,9 +403,38 @@ main > * {
   margin-top: var(--space-4);
 }
 
+/* Bourse aux vélos (ticket #2) : encadré pêche, juste sous l'accroche */
+.event {
+  margin: 0 max(var(--gouttiere), (100% - var(--largeur-max)) / 2) var(--space-5);
+  padding: var(--space-4);
+  border-radius: 12px;
+  background-color: var(--etiquette);   /* pêche : encre dessus = 11,9:1 */
+}
+
+.event__title {
+  margin-bottom: var(--space-2);
+}
+
+.event__info {
+  margin-bottom: var(--space-1);
+  font-weight: var(--bold);
+}
+
+.event__info .icon {
+  margin: -0.15em var(--space-1) 0 0;
+}
+
+.event__info + p:not(.event__info) {
+  margin-top: var(--space-3);
+}
+
+.event__action {
+  margin: 0;
+}
+
 /* Cartes d'ateliers : fond beige seulement sur l'accueil (la section qui suit l'accroche) ;
    sur la liste et les fiches, le fond reste crème */
-.hero + .section:has(.cards) {
+.event + .section:has(.cards) {
   background-color: var(--fond-alt);
 }
 
