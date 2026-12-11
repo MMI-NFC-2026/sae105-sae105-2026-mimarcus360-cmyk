@@ -266,6 +266,40 @@ a {
   color: var(--texte-sur-sombre);
 }
 
+/* Transition du menu : il glisse depuis le haut et apparaît en fondu, à l'ouverture comme à la fermeture.
+   - l'état fermé (opacity 0, décalé vers le haut) est celui de .menu ;
+   - l'état ouvert est .menu:popover-open ;
+   - @starting-style donne le point de départ de l'animation quand le popover vient de s'ouvrir ;
+   - allow-discrete laisse le temps à la transition de se jouer avant que le menu disparaisse (display).
+   Sources : https://developer.mozilla.org/fr/docs/Web/CSS/@starting-style
+             https://developer.mozilla.org/fr/docs/Web/CSS/transition-behavior */
+.menu {
+  opacity: 0;
+  transform: translateY(-1rem);
+  transition:
+    opacity 250ms ease-out,
+    transform 250ms ease-out,
+    display 250ms allow-discrete,
+    overlay 250ms allow-discrete;
+}
+
+.menu:popover-open {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .menu:popover-open {
+    opacity: 0;
+    transform: translateY(-1rem);
+  }
+}
+
+/* Contrôle du défilement : tant que le menu est ouvert, la page derrière ne défile pas */
+body:has(.menu:popover-open) {
+  overflow: hidden;
+}
+
 /* Haut du menu : même place que l'en-tête, logo clair à gauche, croix à droite */
 .menu-top {
   display: flex;
