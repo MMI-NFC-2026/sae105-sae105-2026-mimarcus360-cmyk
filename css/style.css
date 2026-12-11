@@ -123,8 +123,14 @@
   box-sizing: border-box;
 }
 
+/* Site mobile uniquement : sur un grand écran, la page garde une largeur de téléphone, centrée */
+html {
+  background-color: var(--fond-alt);
+}
+
 body {
-  margin: 0;
+  max-width: 30rem;          /* 480 px : la largeur des plus grands téléphones */
+  margin: 0 auto;
   font-family: var(--police-texte);
   font-size: var(--text-base);
   font-weight: var(--regular);
@@ -520,6 +526,59 @@ main > * {
 
 .card-meta .icon {
   margin: -0.15em var(--space-1) 0 0;
+}
+
+/* Carrousel des prochains ateliers (accueil) — repris du TP3 (R112)
+   Les cartes sont côte à côte (flex) dans une bande qui défile horizontalement ;
+   scroll-snap fait s'arrêter le défilement pile sur une carte.
+   https://developer.mozilla.org/fr/docs/Web/CSS/scroll-snap-type */
+.carousel__container {
+  display: flex;
+  gap: var(--space-3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  /* la bande va jusqu'aux bords de l'écran, comme au TP3 (marges négatives) */
+  margin-inline: calc(var(--gouttiere) * -1);
+  padding: var(--space-1) var(--gouttiere) var(--space-3);
+  scroll-padding-inline: var(--gouttiere);
+}
+
+.carousel__item {
+  flex: 0 0 85%;            /* on voit le bord de la carte suivante : on devine qu'il y en a d'autres */
+  scroll-snap-align: start;
+}
+
+.carousel__container:focus-visible {
+  outline-offset: -3px;
+}
+
+.carousel__controls {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.carousel__button {
+  display: inline-grid;
+  place-items: center;
+  width: var(--cible);
+  height: var(--cible);
+  padding: 0;
+  border: 2px solid var(--texte);
+  border-radius: 50%;
+  background-color: var(--fond-carte);
+  cursor: pointer;
+}
+
+.carousel__button--prev img {
+  transform: rotate(180deg); /* même flèche que « Suivant », retournée (comme au TP3) */
+}
+
+/* État désactivé : au début ou à la fin de la bande */
+.carousel__button:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
 /* Comment ça marche — étapes numérotées */
@@ -1192,116 +1251,6 @@ body:has(.lightbox[open]) {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-/* Écrans plus larges (la maquette est mobile : version simple)
-   -------------------------------------------------------------------------- */
-@media (min-width: 48em) {
-  :root {
-    --gouttiere: 40px;
-  }
-
-  /* Plus de bouton : la navigation s'affiche en ligne */
-  .menu-button,
-  .menu-top {
-    display: none;
-  }
-
-  /* Un popover est caché par défaut : on le force à s'afficher dans l'en-tête */
-  .menu {
-    display: block;
-    position: static;
-    width: auto;
-    height: auto;
-    padding: 0;
-    background: none;
-    color: inherit;
-    overflow: visible;
-  }
-
-  .menu-list {
-    display: flex;
-    gap: var(--space-4);
-    margin: 0;
-  }
-
-  .menu-list a {
-    padding-block: var(--space-2);
-    font-family: var(--police-texte);
-    font-size: var(--text-base);
-    font-weight: var(--bold);
-  }
-
-  /* Sur fond crème, le pêche ne se lit pas : la rubrique en cours garde l'encre, soulignée en terre cuite */
-  .menu-list a[aria-current] {
-    color: inherit;
-    text-decoration-color: var(--accent);
-  }
-
-  /* En-tête et pied de page alignés sur la même largeur que le contenu */
-  .site-header,
-  .site-footer {
-    padding-inline: max(var(--gouttiere), (100% - var(--largeur-max)) / 2);
-  }
-
-  /* Accroche : texte à gauche, photo à droite */
-  .hero {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: var(--space-5);
-    align-items: center;
-  }
-
-  .hero > :not(.hero-media) {
-    grid-column: 1;
-  }
-
-  .hero .kicker {
-    justify-self: start; /* la pastille garde la largeur de son texte */
-  }
-
-  .hero-media {
-    grid-column: 2;
-    grid-row: 1 / span 4;
-    margin: 0;
-  }
-
-  /* Cartes et étapes sur trois colonnes */
-  .cards {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-4);
-  }
-
-  /* Pied de page sur deux colonnes : coordonnées à gauche, liens à droite */
-  .site-footer {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: var(--space-5);
-  }
-
-  .footer-brand,
-  .footer-tagline,
-  .footer-contact {
-    grid-column: 1;
-  }
-
-  .footer-nav {
-    grid-column: 2;
-    grid-row: 1 / span 3;
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-
-  .copyright {
-    grid-column: 1 / -1;
-    margin-top: var(--space-4);
-  }
 }
 
 /* Moins d'animations si l'utilisateur l'a demandé */

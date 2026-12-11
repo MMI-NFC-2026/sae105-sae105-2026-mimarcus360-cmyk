@@ -156,3 +156,54 @@ lightbox?.addEventListener("keydown", (evt) => {
 lightbox?.addEventListener("click", (evt) => {
   if (evt.target === lightbox) lightbox.close();
 });
+
+
+// *** CAROUSEL ***
+// Page où on le voit : https://[TON-DOMAINE]/index.html (« Les prochains ateliers »)
+//
+// Reprend le carrousel du TP3 (R112) : défilement horizontal avec scroll-snap en CSS,
+// et scrollBy() en JS pour les boutons Précédent et Suivant.
+// Changements par rapport au TP3 :
+// - on vérifie que le carrousel existe AVANT de chercher ses éléments
+//   (sinon le script plante sur les pages qui n'en ont pas) ;
+// - on défile de la largeur d'une carte, mesurée au moment du clic (l'écran peut avoir tourné) ;
+// - un bouton est désactivé quand on est au début ou à la fin ;
+// - pas de défilement animé si l'utilisateur a demandé moins d'animations.
+// Source scrollBy : https://developer.mozilla.org/fr/docs/Web/API/Element/scrollBy
+// IA : adapté avec Claude Opus 5.5 (Anthropic) à partir de mon TP3, relu par Marcus MICHEL.
+// Prompt : « Adapte mon carrousel du TP3 aux cartes des prochains ateliers de l'accueil ».
+
+const carousel = document.querySelector(".carousel__container");
+
+if (carousel) {
+  const prevButton = document.querySelector(".carousel__button--prev");
+  const nextButton = document.querySelector(".carousel__button--next");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Largeur d'une carte + l'espace entre deux cartes
+  const scrollAmount = () => {
+    const premierItem = carousel.querySelector(".carousel__item");
+    const gap = parseFloat(getComputedStyle(carousel).columnGap) || 0;
+    return premierItem.clientWidth + gap;
+  };
+
+  const scrollCarousel = (direction) => {
+    carousel.scrollBy({
+      left: direction * scrollAmount(),
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  };
+
+  prevButton.addEventListener("click", () => scrollCarousel(-1));
+  nextButton.addEventListener("click", () => scrollCarousel(+1));
+
+  // Au début, « Précédent » ne sert à rien ; à la fin, « Suivant » non plus
+  const updateButtons = () => {
+    const fin = carousel.scrollWidth - carousel.clientWidth - 1;
+    prevButton.disabled = carousel.scrollLeft <= 0;
+    nextButton.disabled = carousel.scrollLeft >= fin;
+  };
+
+  carousel.addEventListener("scroll", updateButtons);
+  updateButtons();
+}
