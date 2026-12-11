@@ -53,5 +53,5 @@ J’ai utilisé Claude (Opus 5.5, Anthropic) toute la semaine. Le modèle et le 
 - Ce que j’ai retenu : <dialog> et showModal gèrent seuls le focus et la touche Échap ; scroll-snap pour un carrousel ; la bichromie avec filter et mix-blend-mode.
 
 ## La mise en ligne
-- Publié une seule fois sur Netlify (dépôt manuel, sans relier GitHub) : 
-- Nom de domaine : l’interface d’Infomaniak ne répondait pas le jour du rendu, je n’ai pas pu configurer le DNS.
+- Publié une seule fois sur Netlify (dépôt manuel, sans relier GitHub) : http://sae-105.marcus-michel.fr/
+- Nom de domaine : marcus-michel.fr 
