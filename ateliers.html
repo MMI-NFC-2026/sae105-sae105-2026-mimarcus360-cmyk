@@ -7,61 +7,65 @@
   Trace complète : NOTES.md, section « L’IA ».
 -->
 <html lang="fr">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Les ateliers de janvier — Clé de 15</title>
-    <meta name="description" content="Les six ateliers de réparation vélo de janvier 2027 à Clé de 15, Montbéliard : niveaux, dates et horaires.">
 
-    <link rel="icon" href="assets/favicons/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/style.css">
-    <script src="src/js/script.js" defer></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#contenu">Aller au contenu</a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les ateliers de janvier — Clé de 15</title>
+  <meta name="description"
+    content="Les six ateliers de réparation vélo de janvier 2027 à Clé de 15, Montbéliard : niveaux, dates et horaires.">
 
-    <header class="site-header">
-      <a class="logo" href="index.html">
-        <img src="assets/icons/logo.svg" alt="" width="32" height="32">
-        Clé de 15
-      </a>
+  <link rel="icon" href="assets/favicons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="src/js/script.js" defer></script>
+</head>
 
-      <button class="menu-button" type="button" popovertarget="menu">
-        <img src="assets/icons/menu.svg" alt="Ouvrir le menu" width="32" height="32">
-      </button>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-      <nav class="menu" id="menu" popover aria-label="Menu principal">
-        <div class="menu-top">
-          <a class="logo" href="index.html">
-            <img src="assets/icons/logo-clair.svg" alt="" width="32" height="32">
-            Clé de 15
-          </a>
-          <button class="menu-close" type="button" popovertarget="menu" popovertargetaction="hide">
-            <img src="assets/icons/fermer.svg" alt="Fermer le menu" width="24" height="24">
-          </button>
-        </div>
-        <ul class="menu-list">
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="ateliers.html" aria-current="page">Les ateliers</a></li>
-          <li><a href="association.html">L’association</a></li>
-          <li><a href="contact.html">Contact et adhésion</a></li>
-        </ul>
-      </nav>
-    </header>
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      <img src="assets/icons/logo.svg" alt="" width="32" height="32">
+      Clé de 15
+    </a>
 
-    <main id="contenu">
-      <nav class="breadcrumb" aria-label="Fil d’Ariane">
-        <ol>
-          <li><a href="index.html">Accueil</a></li>
-          <li aria-current="page">Les ateliers</li>
-        </ol>
-      </nav>
+    <button class="menu-button" type="button" popovertarget="menu">
+      <img src="assets/icons/menu.svg" alt="Ouvrir le menu" width="32" height="32">
+    </button>
 
-      <div class="page-intro">
-        <h1>Les ateliers de janvier</h1>
-        <p class="lead">Chaque atelier dure deux heures et accueille huit personnes. Vous venez avec votre vélo, nous fournissons les outils. Gratuit pour les adhérents, 5 € sinon.</p>
+    <nav class="menu" id="menu" popover aria-label="Menu principal">
+      <div class="menu-top">
+        <a class="logo" href="index.html">
+          <img src="assets/icons/logo-clair.svg" alt="" width="32" height="32">
+          Clé de 15
+        </a>
+        <button class="menu-close" type="button" popovertarget="menu" popovertargetaction="hide">
+          <img src="assets/icons/fermer.svg" alt="Fermer le menu" width="24" height="24">
+        </button>
       </div>
+      <ul class="menu-list">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="ateliers.html" aria-current="page">Les ateliers</a></li>
+        <li><a href="association.html">L’association</a></li>
+        <li><a href="contact.html">Contact et adhésion</a></li>
+      </ul>
+    </nav>
+  </header>
 
+  <main id="contenu">
+    <nav class="breadcrumb" aria-label="Fil d’Ariane">
+      <ol>
+        <li><a href="index.html">Accueil</a></li>
+        <li aria-current="page">Les ateliers</li>
+      </ol>
+    </nav>
+
+    <div class="page-intro">
+      <h1>Les ateliers de janvier</h1>
+      <p class="lead">Chaque atelier dure deux heures et accueille huit personnes. Vous venez avec votre vélo, nous
+        fournissons les outils. Gratuit pour les adhérents, 5 € sinon.</p>
+    </div>
+    <search>
       <form class="filters" action="ateliers.html" method="get">
         <fieldset>
           <legend>Filtrer les ateliers</legend>
@@ -81,110 +85,136 @@
               <option value="2027-02">Février 2027</option>
             </select>
           </p>
-          <button class="btn" type="submit">Filtrer <img class="icon" src="assets/icons/fleche-noire.svg" alt="" width="16" height="16"></button>
+          <button class="btn" type="submit">Filtrer <img class="icon" src="assets/icons/fleche-noire.svg" alt=""
+              width="16" height="16"></button>
         </fieldset>
       </form>
+    </search>
+    <section class="section" aria-labelledby="compteur">
+      <h2 class="counter" id="compteur" aria-live="polite">6 ateliers en janvier</h2>
+      <!-- Seules les cartes « Réparer une crevaison » et « Régler ses freins à disque » ont une fiche : les autres titres ne sont pas des liens. -->
+      <ul class="cards">
+        <li data-niveau="confirme" data-mois="2027-01">
+          <article class="card">
+            <div class="duotone card-media">
+              <img src="assets/img/item-1-devoiler-une-roue.avif"
+                alt="Deux cadres de vélo, un orange et un noir, devant un mur d’outils d’atelier" width="800" height="534" loading="lazy">
+            </div>
+            <p class="tag tag--confirme">Confirmé</p>
+            <h3 class="card-title">Dévoiler une roue</h3>
+            <p class="card-meta"><img class="icon" src="assets/icons/calendrier.svg" alt="" width="16" height="16">
+              <time datetime="2027-01-09">Sam. 9 janv.</time> · 10 h – 12 h</p>
+            <p class="card-meta"><img class="icon" src="assets/icons/lieu.svg" alt="" width="16" height="16"> L’atelier,
+              Montbéliard</p>
+          </article>
+        </li>
+        <li data-niveau="debutant" data-mois="2027-01">
+          <article class="card">
+            <div class="duotone card-media">
+              <img src="assets/img/item-2-bien-eclaire-bien-vu.avif"
+                alt="Un cycliste flou roule de nuit au milieu de traînées de lumière" width="800" height="1066"
+                loading="lazy">
+            </div>
+            <p class="tag tag--debutant">Débutant</p>
+            <h3 class="card-title">Bien éclairé, bien vu : l’hiver à vélo</h3>
+            <p class="card-meta"><img class="icon" src="assets/icons/calendrier.svg" alt="" width="16" height="16">
+              <time datetime="2027-01-13">Mer. 13 janv.</time> · 18 h – 20 h</p>
+            <p class="card-meta"><img class="icon" src="assets/icons/lieu.svg" alt="" width="16" height="16"> L’atelier,
+              Montbéliard</p>
+          </article>
+        </li>
+        <li data-niveau="debutant" data-mois="2027-01">
+          <article class="card">
+            <div class="duotone card-media">
+              <img src="assets/img/item-3-reparer-une-crevaison.avif"
+                alt="Des mains serrent un rayon de roue avec une petite clé" width="800" height="532" loading="lazy">
+            </div>
+            <p class="tag tag--debutant">Débutant</p>
+            <h3 class="card-title"><a href="atelier-crevaison.html">Réparer une crevaison</a></h3>
+            <p class="card-meta"><img class="icon" src="assets/icons/calendrier.svg" alt="" width="16" height="16">
+              <time datetime="2027-01-16">Sam. 16 janv.</time> · 10 h – 12 h</p>
+            <p class="card-meta"><img class="icon" src="assets/icons/lieu.svg" alt="" width="16" height="16"> L’atelier,
+              Montbéliard</p>
+          </article>
+        </li>
+        <li data-niveau="intermediaire" data-mois="2027-01">
+          <article class="card">
+            <div class="duotone card-media">
+              <img src="assets/img/item-4-regler-ses-freins.avif"
+                alt="Gros plan sur un frein à disque monté sur la roue arrière d’un vélo vert" width="800" height="450" loading="lazy">
+            </div>
+            <p class="tag tag--intermediaire">Intermédiaire</p>
+            <h3 class="card-title"><a href="atelier-freins.html">Régler ses freins à disque</a></h3>
+            <p class="card-meta"><img class="icon" src="assets/icons/calendrier.svg" alt="" width="16" height="16">
+              <time datetime="2027-01-20">Mer. 20 janv.</time> · 18 h – 20 h</p>
+            <p class="card-meta"><img class="icon" src="assets/icons/lieu.svg" alt="" width="16" height="16"> L’atelier,
+              Montbéliard</p>
+          </article>
+        </li>
+        <li data-niveau="debutant" data-mois="2027-01">
+          <article class="card">
+            <div class="duotone card-media">
+              <img src="assets/img/item-5-entretenir-sa-transmission.avif"
+                alt="Un pédalier, une chaîne et des outils posés sur un établi" width="800" height="494"
+                loading="lazy">
+            </div>
+            <p class="tag tag--debutant">Débutant</p>
+            <h3 class="card-title">Entretenir sa transmission</h3>
+            <p class="card-meta"><img class="icon" src="assets/icons/calendrier.svg" alt="" width="16" height="16">
+              <time datetime="2027-01-23">Sam. 23 janv.</time> · 10 h – 12 h</p>
+            <p class="card-meta"><img class="icon" src="assets/icons/lieu.svg" alt="" width="16" height="16"> L’atelier,
+              Montbéliard</p>
+          </article>
+        </li>
+        <li data-niveau="tous" data-mois="2027-01">
+          <article class="card">
+            <div class="duotone card-media">
+              <img src="assets/img/item-6-atelier-libre.avif"
+                alt="Une main règle le frein d’un vélo de route avec un tournevis" width="800" height="534"
+                loading="lazy">
+            </div>
+            <p class="tag tag--tous">Tous niveaux</p>
+            <h3 class="card-title">Atelier libre : venez avec votre panne</h3>
+            <p class="card-meta"><img class="icon" src="assets/icons/calendrier.svg" alt="" width="16" height="16">
+              <time datetime="2027-01-27">Mer. 27 janv.</time> · 17 h – 20 h</p>
+            <p class="card-meta"><img class="icon" src="assets/icons/lieu.svg" alt="" width="16" height="16"> L’atelier,
+              Montbéliard</p>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </main>
 
-      <section class="section" aria-labelledby="compteur">
-        <h2 class="counter" id="compteur" aria-live="polite">6 ateliers en janvier</h2>
-        <!-- Seules les cartes « Réparer une crevaison » et « Régler ses freins à disque » ont une fiche : les autres titres ne sont pas des liens. -->
-        <ul class="cards">
-          <li data-niveau="confirme" data-mois="2027-01">
-            <article class="card">
-              <div class="duotone card-media">
-                <img src="assets/img/item-1-devoiler-une-roue.avif" alt="Deux cadres de vélo, un orange et un noir, devant un mur d’outils d’atelier" width="1920" height="1280" loading="lazy">
-              </div>
-              <p class="tag tag--confirme">Confirmé</p>
-              <h3 class="card-title">Dévoiler une roue</h3>
-              <p class="card-meta"><img class="icon" src="assets/icons/calendrier.svg" alt="" width="16" height="16"> <time datetime="2027-01-09">Sam. 9 janv.</time> · 10 h – 12 h</p>
-              <p class="card-meta"><img class="icon" src="assets/icons/lieu.svg" alt="" width="16" height="16"> L’atelier, Montbéliard</p>
-            </article>
-          </li>
-          <li data-niveau="debutant" data-mois="2027-01">
-            <article class="card">
-              <div class="duotone card-media">
-                <img src="assets/img/item-2-bien-eclaire-bien-vu.avif" alt="Un cycliste flou roule de nuit au milieu de traînées de lumière" width="1440" height="1920" loading="lazy">
-              </div>
-              <p class="tag tag--debutant">Débutant</p>
-              <h3 class="card-title">Bien éclairé, bien vu : l’hiver à vélo</h3>
-              <p class="card-meta"><img class="icon" src="assets/icons/calendrier.svg" alt="" width="16" height="16"> <time datetime="2027-01-13">Mer. 13 janv.</time> · 18 h – 20 h</p>
-              <p class="card-meta"><img class="icon" src="assets/icons/lieu.svg" alt="" width="16" height="16"> L’atelier, Montbéliard</p>
-            </article>
-          </li>
-          <li data-niveau="debutant" data-mois="2027-01">
-            <article class="card">
-              <div class="duotone card-media">
-                <img src="assets/img/item-3-reparer-une-crevaison.avif" alt="Des mains serrent un rayon de roue avec une petite clé" width="1920" height="1278" loading="lazy">
-              </div>
-              <p class="tag tag--debutant">Débutant</p>
-              <h3 class="card-title"><a href="atelier-crevaison.html">Réparer une crevaison</a></h3>
-              <p class="card-meta"><img class="icon" src="assets/icons/calendrier.svg" alt="" width="16" height="16"> <time datetime="2027-01-16">Sam. 16 janv.</time> · 10 h – 12 h</p>
-              <p class="card-meta"><img class="icon" src="assets/icons/lieu.svg" alt="" width="16" height="16"> L’atelier, Montbéliard</p>
-            </article>
-          </li>
-          <li data-niveau="intermediaire" data-mois="2027-01">
-            <article class="card">
-              <div class="duotone card-media">
-                <img src="assets/img/item-4-regler-ses-freins.avif" alt="Gros plan sur un frein à disque monté sur la roue arrière d’un vélo vert" width="1920" height="1080" loading="lazy">
-              </div>
-              <p class="tag tag--intermediaire">Intermédiaire</p>
-              <h3 class="card-title"><a href="atelier-freins.html">Régler ses freins à disque</a></h3>
-              <p class="card-meta"><img class="icon" src="assets/icons/calendrier.svg" alt="" width="16" height="16"> <time datetime="2027-01-20">Mer. 20 janv.</time> · 18 h – 20 h</p>
-              <p class="card-meta"><img class="icon" src="assets/icons/lieu.svg" alt="" width="16" height="16"> L’atelier, Montbéliard</p>
-            </article>
-          </li>
-          <li data-niveau="debutant" data-mois="2027-01">
-            <article class="card">
-              <div class="duotone card-media">
-                <img src="assets/img/item-5-entretenir-sa-transmission.avif" alt="Un pédalier, une chaîne et des outils posés sur un établi" width="1920" height="1187" loading="lazy">
-              </div>
-              <p class="tag tag--debutant">Débutant</p>
-              <h3 class="card-title">Entretenir sa transmission</h3>
-              <p class="card-meta"><img class="icon" src="assets/icons/calendrier.svg" alt="" width="16" height="16"> <time datetime="2027-01-23">Sam. 23 janv.</time> · 10 h – 12 h</p>
-              <p class="card-meta"><img class="icon" src="assets/icons/lieu.svg" alt="" width="16" height="16"> L’atelier, Montbéliard</p>
-            </article>
-          </li>
-          <li data-niveau="tous" data-mois="2027-01">
-            <article class="card">
-              <div class="duotone card-media">
-                <img src="assets/img/item-6-atelier-libre.avif" alt="Une main règle le frein d’un vélo de route avec un tournevis" width="1920" height="1280" loading="lazy">
-              </div>
-              <p class="tag tag--tous">Tous niveaux</p>
-              <h3 class="card-title">Atelier libre : venez avec votre panne</h3>
-              <p class="card-meta"><img class="icon" src="assets/icons/calendrier.svg" alt="" width="16" height="16"> <time datetime="2027-01-27">Mer. 27 janv.</time> · 17 h – 20 h</p>
-              <p class="card-meta"><img class="icon" src="assets/icons/lieu.svg" alt="" width="16" height="16"> L’atelier, Montbéliard</p>
-            </article>
-          </li>
-        </ul>
-      </section>
-    </main>
+  <footer class="site-footer">
+    <p class="footer-brand">
+      <img src="assets/icons/logo-clair.svg" alt="" width="32" height="32">
+      Clé de 15
+    </p>
+    <p class="footer-tagline">Atelier vélo participatif</p>
 
-    <footer class="site-footer">
-      <p class="footer-brand">
-        <img src="assets/icons/logo-clair.svg" alt="" width="32" height="32">
-        Clé de 15
-      </p>
-      <p class="footer-tagline">Atelier vélo participatif</p>
+    <address class="footer-contact">
+      <ul>
+        <li>14 rue de la Côte, 25200 Montbéliard</li>
+        <li>mercredi 17 h – 20 h · samedi 9 h 30 – 12 h 30</li>
+        <li><img class="icon" src="assets/icons/courriel.svg" alt="" width="20" height="20"> <span
+            class="visually-hidden">Courriel : </span><a href="mailto:bonjour@cle-de-15.fr">bonjour@cle-de-15.fr</a>
+        </li>
+        <li><img class="icon" src="assets/icons/telephone.svg" alt="" width="20" height="20"> <span
+            class="visually-hidden">Téléphone : </span><a href="tel:+33353010015">03 53 01 00 15</a></li>
+      </ul>
+    </address>
 
-      <address class="footer-contact">
-        <ul>
-          <li>14 rue de la Côte, 25200 Montbéliard</li>
-          <li>mercredi 17 h – 20 h · samedi 9 h 30 – 12 h 30</li>
-          <li><img class="icon" src="assets/icons/courriel.svg" alt="" width="20" height="20"> <span class="visually-hidden">Courriel : </span><a href="mailto:bonjour@cle-de-15.fr">bonjour@cle-de-15.fr</a></li>
-          <li><img class="icon" src="assets/icons/telephone.svg" alt="" width="20" height="20"> <span class="visually-hidden">Téléphone : </span><a href="tel:+33353010015">03 53 01 00 15</a></li>
-        </ul>
-      </address>
+    <nav class="footer-nav" aria-label="Liens du pied de page">
+      <ul>
+        <li><a href="ateliers.html">Les ateliers</a></li>
+        <li><a href="association.html">L’association</a></li>
+        <li><a href="contact.html">Contact et adhésion</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
 
-      <nav class="footer-nav" aria-label="Liens du pied de page">
-        <ul>
-          <li><a href="ateliers.html">Les ateliers</a></li>
-          <li><a href="association.html">L’association</a></li>
-          <li><a href="contact.html">Contact et adhésion</a></li>
-          <li><a href="mentions-legales.html">Mentions légales</a></li>
-        </ul>
-      </nav>
+    <p class="copyright"><small>© 2027 Clé de 15 — association loi 1901</small></p>
+  </footer>
+</body>
 
-      <p class="copyright"><small>© 2027 Clé de 15 — association loi 1901</small></p>
-    </footer>
-  </body>
 </html>
