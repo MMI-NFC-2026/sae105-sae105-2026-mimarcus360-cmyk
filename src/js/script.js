@@ -84,3 +84,75 @@ if (formulaire && cartes.length > 0 && compteur) {
     filtrer(champNiveau.value, champMois.value);
   }
 }
+
+
+// *** LIGHTBOX — ticket #3 (demande de Karim Benali) ***
+// Pages où on la voit :
+// - https://[TON-DOMAINE]/atelier-crevaison.html
+// - https://[TON-DOMAINE]/atelier-freins.html
+//
+// Reprend la lightbox du TP5 (R112) : <dialog>, showModal(), attribut data-full-img
+// et un seul écouteur sur document.body (délégation).
+// Ajouts demandés par le client : Précédent, Suivant, Fermer, légende, compteur.
+// Amélioration par rapport au TP5 (accessibilité) : data-full-img est posé sur un lien <a>
+// qui entoure la photo, et non sur l'<img>. Un lien reçoit le focus : la photo s'ouvre
+// aussi au clavier (Tab puis Entrée). Sans JavaScript, le lien ouvre simplement l'image.
+// showModal() gère seul la touche Échap, le focus gardé dans la boîte, et le retour
+// du focus sur la photo cliquée à la fermeture (on revient au même endroit de la fiche).
+// Source : https://developer.mozilla.org/fr/docs/Web/HTML/Element/dialog
+// IA : réécrit avec Claude Opus 5.5 (Anthropic) dans le style du TP5, relu par Marcus MICHEL.
+// Prompt : « Réécris le JS du ticket #3 dans le style de mon TP5 : fonctions fléchées,
+// délégation sur document.body, data-full-img, mêmes noms de variables ; garde le lien <a> ».
+
+const lightbox = document.querySelector("#lightbox");
+const lightboxImg = document.querySelector("#lightbox img");
+const lightboxCaption = document.querySelector("#lightbox figcaption");
+const lightboxCounter = document.querySelector("#lightbox .lightbox__counter");
+const photos = document.querySelectorAll("[data-full-img]");
+let photoIndex = 0; // numéro de la photo ouverte (0 = la première)
+
+// Affiche la photo numéro « index » dans la lightbox
+const showPhoto = (index) => {
+  // On boucle : après la dernière on revient à la première, avant la première on va à la dernière
+  photoIndex = (index + photos.length) % photos.length;
+
+  const photo = photos[photoIndex];
+  const thumbnail = photo.querySelector("img");
+  lightboxImg.src = photo.dataset.fullImg;
+  lightboxImg.alt = thumbnail.alt;
+  lightboxImg.width = thumbnail.width;
+  lightboxImg.height = thumbnail.height;
+
+  // La légende de la <figure> qui contient la photo, si elle en a une
+  const caption = photo.closest("figure")?.querySelector("figcaption");
+  lightboxCaption.textContent = caption ? caption.textContent : "";
+  lightboxCaption.hidden = !caption;
+
+  lightboxCounter.textContent = `${photoIndex + 1} / ${photos.length}`;
+};
+
+// Un clic sur une photo l'ouvre en grand (comme au TP5, un seul écouteur sur la page).
+// closest() plutôt que matches() : le clic peut tomber sur l'<img> ou le <span> à l'intérieur du lien.
+document.body.addEventListener("click", (evt) => {
+  const photo = evt.target.closest("[data-full-img]");
+  if (!photo) return;
+  evt.preventDefault(); // on n'ouvre pas l'image seule dans l'onglet
+  showPhoto([...photos].indexOf(photo));
+  lightbox.showModal();
+});
+
+// Boutons Précédent, Suivant et Fermer
+lightbox?.querySelector(".lightbox__button--prev").addEventListener("click", () => showPhoto(photoIndex - 1));
+lightbox?.querySelector(".lightbox__button--next").addEventListener("click", () => showPhoto(photoIndex + 1));
+lightbox?.querySelector(".lightbox__button--close").addEventListener("click", () => lightbox.close());
+
+// Les flèches du clavier passent aussi d'une photo à l'autre
+lightbox?.addEventListener("keydown", (evt) => {
+  if (evt.key === "ArrowLeft") showPhoto(photoIndex - 1);
+  if (evt.key === "ArrowRight") showPhoto(photoIndex + 1);
+});
+
+// Un clic sur le fond, autour de la photo, referme aussi
+lightbox?.addEventListener("click", (evt) => {
+  if (evt.target === lightbox) lightbox.close();
+});

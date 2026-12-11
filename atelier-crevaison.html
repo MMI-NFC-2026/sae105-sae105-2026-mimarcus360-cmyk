@@ -15,6 +15,7 @@
 
     <link rel="icon" href="assets/favicons/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
+    <script src="src/js/script.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -66,7 +67,9 @@
 
         <figure class="workshop-photo">
           <div class="duotone">
-            <img src="assets/img/item-3-reparer-une-crevaison.avif" alt="Des mains serrent un rayon de roue avec une petite clé" width="1920" height="1278" fetchpriority="high">
+            <a class="lightbox-link" href="assets/img/item-3-reparer-une-crevaison.avif"data-full-img="assets/img/item-3-reparer-une-crevaison.avif">
+              <span class="visually-hidden">Agrandir la photo : </span><img src="assets/img/item-3-reparer-une-crevaison.avif" alt="Des mains serrent un rayon de roue avec une petite clé" width="800" height="532" fetchpriority="high">
+            </a>
           </div>
           <figcaption>Les démonte-pneus : toujours deux, jamais un tournevis.</figcaption>
         </figure>
@@ -115,15 +118,20 @@
 
         <section class="section" aria-labelledby="images-titre">
           <h2 id="images-titre">En images</h2>
-          <ul class="gallery">
+            <ul class="gallery">
+              <li>
+                <div class="duotone">
+                  <a class="lightbox-link" href="assets/img/galerie-1.avif" data-full-img="assets/img/galerie-1.avif">
+                    <span class="visually-hidden">Agrandir la photo : </span><img src="assets/img/galerie-1.avif" alt="Un mécanicien règle le guidon d’un VTT dans un atelier" width="600" height="900" loading="lazy">
+                  </a>
+                </div>
+              </li>
+            </ul>
             <li>
               <div class="duotone">
-                <img src="assets/img/galerie-1.avif" alt="Un mécanicien règle le guidon d’un VTT dans un atelier" width="1280" height="1920" loading="lazy">
-              </div>
-            </li>
-            <li>
-              <div class="duotone">
-                <img src="assets/img/galerie-2.avif" alt="Le mur d’un atelier vélo couvert d’outils, éclairé par des guirlandes, au-dessus d’un établi" width="1920" height="1440" loading="lazy">
+                <a class="lightbox-link" href="assets/img/galerie-2.avif" data-full-img="assets/img/galerie-2.avif">
+                  <span class="visually-hidden">Agrandir la photo : </span><img src="assets/img/galerie-2.avif" alt="Le mur d’un atelier vélo couvert d’outils, éclairé par des guirlandes, au-dessus d’un établi" width="800" height="600" loading="lazy">
+                </a>
               </div>
             </li>
           </ul>
@@ -146,6 +154,26 @@
           </li>
         </ul>
       </section>
+      <dialog class="lightbox" id="lightbox" id="lightbox" id="lightbox" aria-label="Photo agrandie">
+        <figure class="lightbox__figure">
+          <div class="duotone lightbox__media">
+            <img class="lightbox__image" src="assets/img/item-3-reparer-une-crevaison.avif" alt="Des mains serrent un rayon de roue avec une petite clé" width="800" height="532">
+          </div>
+          <figcaption class="lightbox__caption">Les démonte-pneus : toujours deux, jamais un tournevis.</figcaption>
+        </figure>
+        <div class="lightbox__controls">
+          <button class="lightbox__button lightbox__button--prev" type="button">
+            <img src="assets/icons/fleche-noire.svg" alt="Photo précédente" width="24" height="24">
+          </button>
+          <p class="lightbox__counter" aria-live="polite">1 / 3</p>
+          <button class="lightbox__button lightbox__button--next" type="button">
+            <img src="assets/icons/fleche-noire.svg" alt="Photo suivante" width="24" height="24">
+          </button>
+          <button class="lightbox__button lightbox__button--close" type="button">
+            <img src="assets/icons/fermer.svg" alt="Fermer" width="24" height="24">
+          </button>
+        </div>
+      </dialog>
     </main>
 
     <footer class="site-footer">

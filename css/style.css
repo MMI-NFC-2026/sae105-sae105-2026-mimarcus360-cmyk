@@ -432,7 +432,7 @@ main > * {
   margin: 0;
 }
 
-/* Cartes d'ateliers : fond beige seulement sur l'accueil (la section qui suit l'accroche) ;
+/* Cartes d'ateliers : fond beige seulement sur l'accueil (la section qui suit la bourse aux vélos) ;
    sur la liste et les fiches, le fond reste crème */
 .event + .section:has(.cards) {
   background-color: var(--fond-alt);
@@ -947,6 +947,117 @@ figcaption {
   text-align: center;
 }
 
+/* Photos agrandies (ticket #3) */
+
+/* Le lien qui entoure une photo de fiche : toute la photo est cliquable */
+.lightbox-link {
+  display: block;
+  cursor: zoom-in;
+}
+
+/* Le conteneur coupe ce qui dépasse : le contour de focus passe à l'intérieur */
+.lightbox-link:focus-visible {
+  outline: 3px solid var(--texte-sur-accent);
+  outline-offset: -6px;
+}
+
+/* La boîte : plein écran, fond vert foncé */
+.lightbox {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: var(--space-4) var(--gouttiere);
+  border: 0;
+  background-color: var(--fond-sombre);
+  color: var(--texte-sur-sombre);
+}
+
+/* La page derrière ne défile pas tant que la photo est ouverte */
+body:has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+.lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-4);
+  animation: zoom 300ms ease-out; /* comme au TP5 : la photo « grandit » à l'ouverture */
+}
+
+@keyframes zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+.lightbox__figure {
+  margin: 0;
+}
+
+/* Le cadre épouse la photo (en largeur ou en hauteur) : la bichromie reste celle de la charte */
+.lightbox__media {
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.lightbox__image {
+  width: auto;
+  max-height: 65vh;
+}
+
+.lightbox__caption {
+  margin-top: var(--space-3);
+  color: var(--texte-accent-sur-sombre); /* pêche sur vert : 10,5:1 */
+  font-size: var(--text-base);
+}
+
+.lightbox__controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.lightbox__counter {
+  min-width: 3.5em;
+  margin: 0;
+  font-weight: var(--bold);
+  text-align: center;
+}
+
+.lightbox__button {
+  display: inline-grid;
+  place-items: center;
+  width: var(--cible);
+  height: var(--cible);
+  padding: 0;
+  border: 2px solid var(--texte-sur-sombre);
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+}
+
+.lightbox__button:focus-visible {
+  outline-color: var(--texte-accent-sur-sombre);
+}
+
+/* Icônes sombres éclaircies ; la flèche « précédent » est la même, retournée */
+.lightbox__button img {
+  filter: brightness(0) invert(94%) sepia(8%) saturate(250%);
+}
+
+.lightbox__button--prev img {
+  transform: scaleX(-1);
+}
+
+.lightbox__button--close {
+  margin-left: var(--space-3);
+}
+
 /* Mentions légales : sections rapprochées, titres plus petits, texte en gris-brun */
 .legal {
   padding-block: var(--space-3);
@@ -1198,5 +1309,6 @@ figcaption {
   * {
     scroll-behavior: auto !important;
     transition: none !important;
+    animation: none !important;
   }
 }
