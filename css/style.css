@@ -2,7 +2,9 @@
    Clé de 15 — feuille de style unique
    Charte « Artisanal chaleureux » · mobile d'abord
    Du général au particulier : 1. variables · 2. bases · 3. blocs · 4. utilitaires
-   IA : base écrite avec Claude Opus 5.5 (Anthropic), relue par Marcus MICHEL — voir NOTES.md.
+   IA : écrit avec Claude Opus 5.5 (Anthropic), relu et adapté par Marcus MICHEL — voir NOTES.md.
+   Prompts : « Pose le système CSS à partir de mes variables Figma » ; « Mets en forme l’en-tête,
+   le menu et le pied de page d’après la maquette » ; « Corrige ce bloc pour qu’il ressemble à la maquette ».
    ========================================================================== */
 
 

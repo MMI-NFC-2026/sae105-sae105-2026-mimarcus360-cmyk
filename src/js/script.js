@@ -85,25 +85,6 @@ if (formulaire && cartes.length > 0 && compteur) {
   }
 }
 
-
-// *** LIGHTBOX — ticket #3 (demande de Karim Benali) ***
-// Pages où on la voit :
-// - https://[TON-DOMAINE]/atelier-crevaison.html
-// - https://[TON-DOMAINE]/atelier-freins.html
-//
-// Reprend la lightbox du TP5 (R112) : <dialog>, showModal(), attribut data-full-img
-// et un seul écouteur sur document.body (délégation).
-// Ajouts demandés par le client : Précédent, Suivant, Fermer, légende, compteur.
-// Amélioration par rapport au TP5 (accessibilité) : data-full-img est posé sur un lien <a>
-// qui entoure la photo, et non sur l'<img>. Un lien reçoit le focus : la photo s'ouvre
-// aussi au clavier (Tab puis Entrée). Sans JavaScript, le lien ouvre simplement l'image.
-// showModal() gère seul la touche Échap, le focus gardé dans la boîte, et le retour
-// du focus sur la photo cliquée à la fermeture (on revient au même endroit de la fiche).
-// Source : https://developer.mozilla.org/fr/docs/Web/HTML/Element/dialog
-// IA : réécrit avec Claude Opus 5.5 (Anthropic) dans le style du TP5, relu par Marcus MICHEL.
-// Prompt : « Réécris le JS du ticket #3 dans le style de mon TP5 : fonctions fléchées,
-// délégation sur document.body, data-full-img, mêmes noms de variables ; garde le lien <a> ».
-
 const lightbox = document.querySelector("#lightbox");
 const lightboxImg = document.querySelector("#lightbox img");
 const lightboxCaption = document.querySelector("#lightbox figcaption");
@@ -131,8 +112,7 @@ const showPhoto = (index) => {
   lightboxCounter.textContent = `${photoIndex + 1} / ${photos.length}`;
 };
 
-// Un clic sur une photo l'ouvre en grand (comme au TP5, un seul écouteur sur la page).
-// closest() plutôt que matches() : le clic peut tomber sur l'<img> ou le <span> à l'intérieur du lien.
+
 document.body.addEventListener("click", (evt) => {
   const photo = evt.target.closest("[data-full-img]");
   if (!photo) return;
@@ -157,21 +137,6 @@ lightbox?.addEventListener("click", (evt) => {
   if (evt.target === lightbox) lightbox.close();
 });
 
-
-// *** CAROUSEL ***
-// Page où on le voit : https://[TON-DOMAINE]/index.html (« Les prochains ateliers »)
-//
-// Reprend le carrousel du TP3 (R112) : défilement horizontal avec scroll-snap en CSS,
-// et scrollBy() en JS pour les boutons Précédent et Suivant.
-// Changements par rapport au TP3 :
-// - on vérifie que le carrousel existe AVANT de chercher ses éléments
-//   (sinon le script plante sur les pages qui n'en ont pas) ;
-// - on défile de la largeur d'une carte, mesurée au moment du clic (l'écran peut avoir tourné) ;
-// - un bouton est désactivé quand on est au début ou à la fin ;
-// - pas de défilement animé si l'utilisateur a demandé moins d'animations.
-// Source scrollBy : https://developer.mozilla.org/fr/docs/Web/API/Element/scrollBy
-// IA : adapté avec Claude Opus 5.5 (Anthropic) à partir de mon TP3, relu par Marcus MICHEL.
-// Prompt : « Adapte mon carrousel du TP3 aux cartes des prochains ateliers de l'accueil ».
 
 const carousel = document.querySelector(".carousel__container");
 
